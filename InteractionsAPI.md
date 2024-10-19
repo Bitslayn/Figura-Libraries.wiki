@@ -23,8 +23,8 @@ $\color{#FF0000}{*}$ required
 | name $\color{#FF0000}{*}$ | String | Name of this interaction |
 | fromVec | Vector3 | First corner |
 | toVec | Vector3 | Second corner |
-| mode | [InteractionModes](wiki/InteractionsAPI#interactionmodes) | - |
-| key | [Minecraft.keyCode](wiki/InteractionsAPI#minecraftkeycode) | - |
+| mode | [InteractionModes](#interactionmodes) | - |
+| key | [Minecraft.keyCode](#minecraftkeycode) | - |
 
 **Returns:**
 
@@ -82,7 +82,7 @@ $\color{#FF0000}{*}$ required
 
 | Name | Type | Description |
 | - | - | - |
-| mode $\color{#FF0000}{*}$ | [InteractionModes](wiki/InteractionsAPI#interactionmodes) | - |
+| mode $\color{#FF0000}{*}$ | [InteractionModes](#interactionmodes) | - |
 
 **Returns:**
 
@@ -111,7 +111,7 @@ $\color{#FF0000}{*}$ required
 
 | Name | Type | Description |
 | - | - | - |
-| key $\color{#FF0000}{*}$ | [Minecraft.keyCode](wiki/InteractionsAPI#minecraftkeycode) | - |
+| key $\color{#FF0000}{*}$ | [Minecraft.keyCode](#minecraftkeycode) | - |
 
 **Returns:**
 
