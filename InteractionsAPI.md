@@ -4,6 +4,8 @@
 > Every interaction must have either a keybind or a region. You can have both but you cannot have neither. If you just set a keybind, the interaction will be considered global meaning as long as the player presses a keybind the interaction will be considered interacted with.
 
 # Setup
+> [!WARNING]
+> Interactions which are registered `interactions.this:update()` must be called in an `events.entity_init()` function! This will be addressed in a future update.
 ```lua
 local interactions = require("InteractionsAPI")
 
@@ -16,7 +18,7 @@ function events.entity_init()
 end
 
 function events.tick()
-  -- If any player interacts, create a bubble :3
+  -- If any player right clicks this interaction, create a bubble :3
   if interactions.Bubble:getInteractors() then
     particles:newParticle("minecraft:bubble", -230.5, 63.5, 172.5)
   end
