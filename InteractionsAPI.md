@@ -26,8 +26,73 @@ $\color{#FF0000}{*}$ means required
 | mode | InteractionModes (String) | - |
 | key | Minecraft.keyCode (String) | - |
 
+**Returns:**
+
+| Name | Type | Description |
+| - | - | - |
+| self | InteractionsAPI | Return self for chaining |
+
 **Example:**
 
 ```lua
 interactions:create("Example", vec(0, 0, 0), vec(1, 1, 1), "Hitbox", "key.mouse.right")
+```
+
+---
+
+### `setRegion()`
+Set the region vectors for this interaction
+```lua
+setRegion(fromVec, toVec)
+```
+
+**Parameters:**
+
+$\color{#FF0000}{*}$ means required
+
+| Name | Type | Description |
+| - | - | - |
+| fromVec $\color{#FF0000}{*}$ | Vector3 | First corner |
+| toVec $\color{#FF0000}{*}$ | Vector3 | Second corner |
+
+**Returns:**
+
+| Name | Type | Description |
+| - | - | - |
+| self | InteractionsAPI | Return self for chaining |
+
+**Example:**
+
+```lua
+interactions:create("setRegionExample")
+interactions.setRegionExample:setRegion()
+```
+
+---
+
+### `setMode()`
+Set the mode for this interaction
+```lua
+setMode(mode)
+```
+
+**Parameters:**
+
+$\color{#FF0000}{*}$ means required
+
+| Name | Type | Description |
+| - | - | - |
+| mode $\color{#FF0000}{*}$ | InteractionModes | - |
+
+**Returns:**
+
+| Name | Type | Description |
+| - | - | - |
+| self | InteractionsAPI | Return self for chaining |
+
+**Example:**
+
+```lua
+interactions:create("setModeExample")
+interactions.setModeExample:setRegion()
 ```
