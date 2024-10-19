@@ -111,7 +111,7 @@ $\color{#FF0000}{*}$ means required
 
 | Name | Type | Description |
 | - | - | - |
-| key $\color{#FF0000}{*}$ | [InteractionModes](wiki/InteractionsAPI#minecraftkeycode) | - |
+| key $\color{#FF0000}{*}$ | [Minecraft.keyCode](wiki/InteractionsAPI#minecraftkeycode) | - |
 
 **Returns:**
 
