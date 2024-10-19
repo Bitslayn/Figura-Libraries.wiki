@@ -23,7 +23,7 @@ $\color{#FF0000}{*}$ means required
 | name $\color{#FF0000}{*}$ | String | Name of this interaction |
 | fromVec | Vector3 | First corner |
 | toVec | Vector3 | Second corner |
-| mode | InteractionModes | - |
+| mode | [InteractionModes](https://github.com/Bitslayn/FOX-s-Figura-APIs/wiki/InteractionsAPI#interactionmodes) | - |
 | key | Minecraft.keyCode | - |
 
 **Returns:**
@@ -82,7 +82,7 @@ $\color{#FF0000}{*}$ means required
 
 | Name | Type | Description |
 | - | - | - |
-| mode $\color{#FF0000}{*}$ | InteractionModes | - |
+| mode $\color{#FF0000}{*}$ | [InteractionModes](https://github.com/Bitslayn/FOX-s-Figura-APIs/wiki/InteractionsAPI#interactionmodes) | - |
 
 **Returns:**
 
