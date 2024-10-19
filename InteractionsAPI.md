@@ -16,7 +16,7 @@ create(name, fromVec, toVec, mode, key)
 
 **Parameters:**
 
-$\color{#FF0000}{*}$ means required
+$\color{#FF0000}{*}$ required
 
 | Name | Type | Description |
 | - | - | - |
@@ -48,7 +48,7 @@ setRegion(fromVec, toVec)
 
 **Parameters:**
 
-$\color{#FF0000}{*}$ means required
+$\color{#FF0000}{*}$ required
 
 | Name | Type | Description |
 | - | - | - |
@@ -78,7 +78,7 @@ setMode(mode)
 
 **Parameters:**
 
-$\color{#FF0000}{*}$ means required
+$\color{#FF0000}{*}$ required
 
 | Name | Type | Description |
 | - | - | - |
@@ -107,7 +107,7 @@ setKey(key)
 
 **Parameters:**
 
-$\color{#FF0000}{*}$ means required
+$\color{#FF0000}{*}$ required
 
 | Name | Type | Description |
 | - | - | - |
