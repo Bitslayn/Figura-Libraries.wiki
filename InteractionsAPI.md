@@ -4,8 +4,6 @@
 > Every interaction must have either a keybind or a region. You can have both but you cannot have neither. If you just set a keybind, the interaction will be considered global meaning as long as the player presses a keybind the interaction will be considered interacted with.
 
 # Setup
-> [!WARNING]
-> Interactions which are registered `interactions.this:update()` must be called in an `events.entity_init()` function! This will be addressed in a future update.
 ```lua
 local interactions = require("InteractionsAPI")
 
@@ -58,9 +56,41 @@ interactions:create("Example", vec(0, 0, 0), vec(1, 1, 1), "Hitbox", "key.mouse.
 
 ---
 
+### `remove()`
+Removes the interaction
+```lua
+remove()
+```
+
+**Example:**
+
+```lua
+interactions:Example:remove()
+```
+
+
+---
+
+### `update()`
+> [!WARNING]
+> Interactions which are registered `interactions.this:update()` must be called in an `events.entity_init()` function! This will be addressed in a future version.
+
+Updates this interaction for everyone, storing it to avatar:store
+```lua
+update()
+```
+
+**Example:**
+
+```lua
+interactions:Example:update()
+```
+
+---
+
 ### `setRegion()`
 > [!WARNING]
-> Setting the region also requires setting the mode! Setting the region is optional
+> Setting the region also requires setting the mode! Setting the region is optional.
 
 Set the region vectors for this interaction
 ```lua
@@ -146,6 +176,62 @@ $\color{#FF0000}{*}$ required
 interactions:create("setKeyExample")
 interactions.setKeyExample:setKey("key.mouse.right")
 ```
+
+---
+
+### `getRegion()`
+Get the region vectors for this interaction
+```lua
+getRegion()
+```
+
+**Returns:**
+
+| Name | Type | Description |
+| - | - | - |
+| region | table | - |
+
+---
+
+### `getMode()`
+Get the mode defined for this interaction
+```lua
+getMode()
+```
+
+**Returns:**
+
+| Name | Type | Description |
+| - | - | - |
+| mode | [InteractionModes](#interactionmodes) | - |
+
+---
+
+### `getKey()`
+Get key defined for this interaction
+```lua
+getKey()
+```
+
+**Returns:**
+
+| Name | Type | Description |
+| - | - | - |
+| key | [Minecraft.keyCode](#minecraftkeycode) | - |
+
+---
+
+### `getName()`
+Gets the interaction's name
+```lua
+getName()
+```
+
+**Returns:**
+
+| Name | Type | Description |
+| - | - | - |
+| name | string | - |
 <!-- ~================================================================================~ -->
 # Types
 
