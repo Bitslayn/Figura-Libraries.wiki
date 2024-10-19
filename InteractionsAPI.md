@@ -107,3 +107,10 @@ The modes an interaction could have
 | - | - |
 | Hitbox | Activates when a player looks at this region |
 | Collider | Activates when a player collides with this region |
+
+### `Minecraft.keyCode`
+
+
+A valid key code for use in keybinds
+
+[FiguraRewriteVSDocs](https://github.com/GrandpaScout/FiguraRewriteVSDocs/blob/latest/src/.vscode/docs/minecraft/_meta/keybind.lua#L83)
