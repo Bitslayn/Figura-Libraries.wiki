@@ -23,8 +23,8 @@ $\color{#FF0000}{*}$ means required
 | name $\color{#FF0000}{*}$ | String | Name of this interaction |
 | fromVec | Vector3 | First corner |
 | toVec | Vector3 | Second corner |
-| mode | InteractionModes (String) | - |
-| key | Minecraft.keyCode (String) | - |
+| mode | InteractionModes | - |
+| key | Minecraft.keyCode | - |
 
 **Returns:**
 
@@ -65,7 +65,7 @@ $\color{#FF0000}{*}$ means required
 
 ```lua
 interactions:create("setRegionExample")
-interactions.setRegionExample:setRegion()
+interactions.setRegionExample:setRegion(vec(0, 0, 0), vec(1, 1, 1))
 ```
 
 ---
@@ -94,5 +94,16 @@ $\color{#FF0000}{*}$ means required
 
 ```lua
 interactions:create("setModeExample")
-interactions.setModeExample:setRegion()
+interactions.setModeExample:setMode("Hitbox")
 ```
+
+# Types
+
+### `InteractionModes`
+
+The modes an interaction could have
+
+| Mode | Description |
+| - | - |
+| Hitbox | Activates when a player looks at this region |
+| Collider | Activates when a player collides with this region |
