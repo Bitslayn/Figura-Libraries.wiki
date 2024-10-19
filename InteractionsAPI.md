@@ -1,4 +1,7 @@
-InteractionsAPI is an API which lets players interact with other avatars by colliding with or looking at an interaction region. Additionally, interactions can require a key or mouse button to be pressed.
+**InteractionsAPI** is an API which lets players interact with other avatars by colliding with or looking at an interaction region. Additionally, interactions can require a key or mouse button to be pressed.
+
+> [!IMPORTANT]
+> Every interaction must have either a keybind or a region. You can have both but you cannot have neither. If you just set a keybind, the interaction will be considered global meaning as long as the player presses a keybind the interaction will be considered interacted with.
 
 # Setup
 ```lua
@@ -39,6 +42,9 @@ interactions:create("Example", vec(0, 0, 0), vec(1, 1, 1), "Hitbox", "key.mouse.
 ---
 
 ### `setRegion()`
+> [!WARNING]
+> Setting the region also requires setting the mode! Setting the region is optional
+
 Set the region vectors for this interaction
 ```lua
 setRegion(fromVec, toVec)
