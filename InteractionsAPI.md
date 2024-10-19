@@ -232,6 +232,20 @@ getName()
 | Name | Type | Description |
 | - | - | - |
 | name | string | - |
+
+---
+
+### `getInteractors()`
+Gets a list of players interacting with this interaction
+```lua
+getInteractors()
+```
+
+**Returns:**
+
+| Name | Type | Description |
+| - | - | - |
+| players | table | - |
 <!-- ~================================================================================~ -->
 # Types
 
