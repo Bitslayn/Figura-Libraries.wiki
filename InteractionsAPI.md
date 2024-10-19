@@ -24,7 +24,7 @@ $\color{#FF0000}{*}$ means required
 | fromVec | Vector3 | First corner |
 | toVec | Vector3 | Second corner |
 | mode | [InteractionModes](https://github.com/Bitslayn/FOX-s-Figura-APIs/wiki/InteractionsAPI#interactionmodes) | - |
-| key | Minecraft.keyCode | - |
+| key | [Minecraft.keyCode](https://github.com/Bitslayn/FOX-s-Figura-APIs/wiki/InteractionsAPI#minecraftkeycode) | - |
 
 **Returns:**
 
