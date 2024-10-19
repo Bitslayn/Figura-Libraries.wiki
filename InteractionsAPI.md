@@ -1,0 +1,1 @@
+InteractionsAPI is an API which lets players interact with other avatars by colliding with or looking at an interaction region. Additionally, interactions can require a key or mouse button to be pressed.
