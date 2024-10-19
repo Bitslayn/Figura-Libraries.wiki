@@ -14,7 +14,10 @@ Creates an interaction with optional parameters
 create(name, fromVec, toVec, mode, key)
 ```
 
-**Parameters:** $\color{#FF0000}{*}$ is required
+**Parameters:**
+
+$\color{#FF0000}{*}$ means required
+
 | Name | Type | Description |
 | - | - | - |
 | name $\color{#FF0000}{*}$ | String | Name of this interaction |
