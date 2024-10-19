@@ -6,7 +6,7 @@ Every interaction calls the InteractionsAPI function! To setup, you're going to 
 ```lua
 local interactions = require("InteractionsAPI") -- Path to script
 ```
-
+<!-- ~================================================================================~ -->
 # Methods
 ### `create()`
 Creates an interaction with optional parameters
@@ -23,8 +23,8 @@ $\color{#FF0000}{*}$ means required
 | name $\color{#FF0000}{*}$ | String | Name of this interaction |
 | fromVec | Vector3 | First corner |
 | toVec | Vector3 | Second corner |
-| mode | [InteractionModes](https://github.com/Bitslayn/FOX-s-Figura-APIs/wiki/InteractionsAPI#interactionmodes) | - |
-| key | [Minecraft.keyCode](https://github.com/Bitslayn/FOX-s-Figura-APIs/wiki/InteractionsAPI#minecraftkeycode) | - |
+| mode | [InteractionModes](wiki/InteractionsAPI#interactionmodes) | - |
+| key | [Minecraft.keyCode](wiki/InteractionsAPI#minecraftkeycode) | - |
 
 **Returns:**
 
@@ -82,7 +82,7 @@ $\color{#FF0000}{*}$ means required
 
 | Name | Type | Description |
 | - | - | - |
-| mode $\color{#FF0000}{*}$ | [InteractionModes](https://github.com/Bitslayn/FOX-s-Figura-APIs/wiki/InteractionsAPI#interactionmodes) | - |
+| mode $\color{#FF0000}{*}$ | [InteractionModes](wiki/InteractionsAPI#interactionmodes) | - |
 
 **Returns:**
 
@@ -97,6 +97,35 @@ interactions:create("setModeExample")
 interactions.setModeExample:setMode("Hitbox")
 ```
 
+---
+
+### `setKey()`
+Set the mode for this interaction
+```lua
+setKey(key)
+```
+
+**Parameters:**
+
+$\color{#FF0000}{*}$ means required
+
+| Name | Type | Description |
+| - | - | - |
+| key $\color{#FF0000}{*}$ | [InteractionModes](wiki/InteractionsAPI#minecraftkeycode) | - |
+
+**Returns:**
+
+| Name | Type | Description |
+| - | - | - |
+| self | InteractionsAPI | Return self for chaining |
+
+**Example:**
+
+```lua
+interactions:create("setKeyExample")
+interactions.setKeyExample:setKey("key.mouse.right")
+```
+<!-- ~================================================================================~ -->
 # Types
 
 ### `InteractionModes`
@@ -109,7 +138,6 @@ The modes an interaction could have
 | Collider | Activates when a player collides with this region |
 
 ### `Minecraft.keyCode`
-
 
 A valid key code for use in keybinds
 
