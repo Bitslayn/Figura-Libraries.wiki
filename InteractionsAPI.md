@@ -3,6 +3,9 @@
 > [!IMPORTANT]
 > Every interaction must have either a keybind or a region. You can have both but you cannot have neither. If you just set a keybind, the interaction will be considered global meaning as long as the player presses a keybind the interaction will be considered interacted with.
 
+> [!NOTE]
+> Hitboxes are rendered using GNlineLib. If you don't have that, you can get it [here](https://github.com/lua-gods/GNs-Avatar-2/tree/main/libraries/GNlineLib.lua). It is not required.
+
 # Setup
 ```lua
 local interactions = require("InteractionsAPI")
