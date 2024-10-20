@@ -7,11 +7,14 @@
 ```lua
 local interactions = require("InteractionsAPI")
 
-function events.entity_init()
-  interactions:create("Bubble")
-      :setRegion(vec(-230, 63, 173), vec(-231, 64, 172), "Hitbox")
+interactions:create("Bubble")
+      :setRegion(vec(-230, 63, 173), vec(-231, 64, 172), "Hitbox", 3)
       :setKey("key.mouse.right")
-      :update()
+      :setColor("white")
+      :setSwing("Every Tick")
+
+function events.entity_init()
+  interactions.Bubble:update()
 end
 
 function events.tick()
@@ -24,9 +27,11 @@ end
 <!-- ~================================================================================~ -->
 # Methods
 ### `create()`
-Creates an interaction with optional parameters
+**Alias:** `newInteraction()`
+
+Creates an interaction
 ```lua
-create(name, fromVec, toVec, mode, key)
+create(name)
 ```
 
 **Parameters:**
@@ -36,10 +41,6 @@ $\color{#FF0000}{*}$ required
 | Name | Type | Description |
 | - | - | - |
 | name $\color{#FF0000}{*}$ | String | Name of this interaction |
-| fromVec | Vector3 | First corner |
-| toVec | Vector3 | Second corner |
-| mode | [InteractionModes](#interactionmodes) | - |
-| key | [Minecraft.keyCode](#minecraftkeycode) | - |
 
 **Returns:**
 
@@ -91,7 +92,7 @@ interactions:Example:update()
 
 Set the region vectors and mode for this interaction
 ```lua
-setRegion(fromVec, toVec, mode)
+setRegion(fromVec, toVec, mode, distance)
 ```
 
 **Parameters:**
@@ -103,6 +104,7 @@ $\color{#FF0000}{*}$ required
 | fromVec $\color{#FF0000}{*}$ | Vector3 | First corner |
 | toVec $\color{#FF0000}{*}$ | Vector3 | Second corner |
 | mode $\color{#FF0000}{*}$ | [InteractionModes](#interactionmodes) | - |
+| distance | number | The raycast distance, defaults to 3 |
 
 **Returns:**
 
@@ -114,7 +116,7 @@ $\color{#FF0000}{*}$ required
 
 ```lua
 interactions:create("setRegionExample")
-interactions.setRegionExample:setRegion(vec(0, 0, 0), vec(1, 1, 1), "Hitbox")
+interactions.setRegionExample:setRegion(vec(0, 0, 0), vec(1, 1, 1), "Hitbox", 3)
 ```
 
 ---
@@ -148,6 +150,64 @@ interactions.setKeyExample:setKey("key.mouse.right")
 
 ---
 
+### `setColor()`
+Sets the interaction's color for use as a hitbox
+```lua
+setColor(color)
+```
+
+**Parameters:**
+
+$\color{#FF0000}{*}$ required
+
+| Name | Type | Description |
+| - | - | - |
+| color $\color{#FF0000}{*}$ | string\|Vector3 | Color as a hex, string, or rgb vector |
+
+**Returns:**
+
+| Name | Type | Description |
+| - | - | - |
+| self | InteractionsAPI | Return self for chaining |
+
+**Example:**
+
+```lua
+interactions:create("setColorExample")
+interactions.setColorExample:setColor("#ffffff")
+```
+
+---
+
+### `setSwing()`
+Sets swing frequency when interacting
+```lua
+setSwing(swing)
+```
+
+**Parameters:**
+
+$\color{#FF0000}{*}$ required
+
+| Name | Type | Description |
+| - | - | - |
+| swing $\color{#FF0000}{*}$ | [InteractionSwingFrequency](#interactionswingfrequency) | If and how often the interactor should swing their arm |
+
+**Returns:**
+
+| Name | Type | Description |
+| - | - | - |
+| self | InteractionsAPI | Return self for chaining |
+
+**Example:**
+
+```lua
+interactions:create("setSwingExample")
+interactions.setSwingExample:setSwing("Once")
+```
+
+---
+
 ### `getRegion()`
 Get the region vectors and the mode for this interaction
 ```lua
@@ -177,10 +237,38 @@ getKey()
 
 ---
 
+### `getColor()`
+Gets the interaction's hitbox color
+```lua
+getColor()
+```
+
+**Returns:**
+
+| Name | Type | Description |
+| - | - | - |
+| name | string\|Vector3 | - |
+
+---
+
 ### `getName()`
 Gets the interaction's name
 ```lua
 getName()
+```
+
+**Returns:**
+
+| Name | Type | Description |
+| - | - | - |
+| name | string | - |
+
+---
+
+### `getSwing()`
+Gets swing frequency when interacting
+```lua
+getSwing()
 ```
 
 **Returns:**
@@ -213,6 +301,16 @@ The modes an interaction could have
 | - | - |
 | Hitbox | Activates when a player looks at this region |
 | Collider | Activates when a player collides with this region |
+
+### `InteractionSwingFrequency`
+
+If and how often a player should swing their arm when interacting
+
+| Mode | Description |
+| - | - |
+| Never | Never swing the players arm |
+| Once | Swing when the player interacts |
+| Every Tick | Swing while player is interacting |
 
 ### `Minecraft.keyCode`
 
