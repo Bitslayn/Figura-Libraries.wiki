@@ -9,8 +9,7 @@ local interactions = require("InteractionsAPI")
 
 function events.entity_init()
   interactions:create("Bubble")
-      :setRegion(vec(-230, 63, 173), vec(-231, 64, 172))
-      :setMode("Hitbox")
+      :setRegion(vec(-230, 63, 173), vec(-231, 64, 172), "Hitbox")
       :setKey("key.mouse.right")
       :update()
 end
@@ -89,12 +88,10 @@ interactions:Example:update()
 ---
 
 ### `setRegion()`
-> [!WARNING]
-> Setting the region also requires setting the mode! Setting the region is optional.
 
-Set the region vectors for this interaction
+Set the region vectors and mode for this interaction
 ```lua
-setRegion(fromVec, toVec)
+setRegion(fromVec, toVec, mode)
 ```
 
 **Parameters:**
@@ -105,34 +102,6 @@ $\color{#FF0000}{*}$ required
 | - | - | - |
 | fromVec $\color{#FF0000}{*}$ | Vector3 | First corner |
 | toVec $\color{#FF0000}{*}$ | Vector3 | Second corner |
-
-**Returns:**
-
-| Name | Type | Description |
-| - | - | - |
-| self | InteractionsAPI | Return self for chaining |
-
-**Example:**
-
-```lua
-interactions:create("setRegionExample")
-interactions.setRegionExample:setRegion(vec(0, 0, 0), vec(1, 1, 1))
-```
-
----
-
-### `setMode()`
-Set the mode for this interaction
-```lua
-setMode(mode)
-```
-
-**Parameters:**
-
-$\color{#FF0000}{*}$ required
-
-| Name | Type | Description |
-| - | - | - |
 | mode $\color{#FF0000}{*}$ | [InteractionModes](#interactionmodes) | - |
 
 **Returns:**
@@ -144,14 +113,14 @@ $\color{#FF0000}{*}$ required
 **Example:**
 
 ```lua
-interactions:create("setModeExample")
-interactions.setModeExample:setMode("Hitbox")
+interactions:create("setRegionExample")
+interactions.setRegionExample:setRegion(vec(0, 0, 0), vec(1, 1, 1), "Hitbox")
 ```
 
 ---
 
 ### `setKey()`
-Set the mode for this interaction
+Set the key for this interaction
 ```lua
 setKey(key)
 ```
@@ -180,7 +149,7 @@ interactions.setKeyExample:setKey("key.mouse.right")
 ---
 
 ### `getRegion()`
-Get the region vectors for this interaction
+Get the region vectors and the mode for this interaction
 ```lua
 getRegion()
 ```
@@ -190,20 +159,7 @@ getRegion()
 | Name | Type | Description |
 | - | - | - |
 | region | table | - |
-
----
-
-### `getMode()`
-Get the mode defined for this interaction
-```lua
-getMode()
-```
-
-**Returns:**
-
-| Name | Type | Description |
-| - | - | - |
-| mode | [InteractionModes](#interactionmodes) | - |
+| mode $\color{#FF0000}{*}$ | [InteractionModes](#interactionmodes) | - |
 
 ---
 
