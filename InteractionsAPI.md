@@ -54,7 +54,7 @@ $\color{#FF0000}{*}$ required
 **Example:**
 
 ```lua
-interactions:create("Example", vec(0, 0, 0), vec(1, 1, 1), "Hitbox", "key.mouse.right")
+interactions:create("Example")
 ```
 
 ---
