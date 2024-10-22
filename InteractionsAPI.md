@@ -293,6 +293,28 @@ getInteractors()
 | Name | Type | Description |
 | - | - | - |
 | players | table | - |
+
+---
+
+### `getTargetedInteraction()`
+Returns the name, position, and owner of the interaction you're looking at
+```lua
+getTargetedInteraction()
+```
+
+**Returns:**
+
+| Name | Type | Description |
+| - | - | - |
+| name | string | - |
+| position | Vector3 | - |
+| owner | string | - |
+
+**Example:**
+
+```lua
+local name, position, owner = interactions:getTargetedInteraction()
+```
 <!-- ~================================================================================~ -->
 # Types
 
