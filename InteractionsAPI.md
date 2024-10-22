@@ -44,9 +44,9 @@ $\color{#FF0000}{*}$ required
 
 **Returns:**
 
-| Name | Type | Description |
-| - | - | - |
-| self | InteractionsAPI | Return self for chaining |
+| Type | Description |
+| - | - |
+| InteractionsAPI | Return self for chaining |
 
 **Example:**
 
@@ -99,9 +99,9 @@ $\color{#FF0000}{*}$ required
 
 **Returns:**
 
-| Name | Type | Description |
-| - | - | - |
-| self | InteractionsAPI | Return self for chaining |
+| Type | Description |
+| - | - |
+| InteractionsAPI | Return self for chaining |
 
 **Example:**
 
@@ -125,9 +125,9 @@ $\color{#FF0000}{*}$ required
 
 **Returns:**
 
-| Name | Type | Description |
-| - | - | - |
-| self | InteractionsAPI | Return self for chaining |
+| Type | Description |
+| - | - |
+| InteractionsAPI | Return self for chaining |
 
 **Example:**
 
@@ -151,9 +151,9 @@ $\color{#FF0000}{*}$ required
 
 **Returns:**
 
-| Name | Type | Description |
-| - | - | - |
-| self | InteractionsAPI | Return self for chaining |
+| Type | Description |
+| - | - |
+| InteractionsAPI | Return self for chaining |
 
 **Example:**
 
@@ -177,9 +177,9 @@ $\color{#FF0000}{*}$ required
 
 **Returns:**
 
-| Name | Type | Description |
-| - | - | - |
-| self | InteractionsAPI | Return self for chaining |
+| Type | Description |
+| - | - |
+| InteractionsAPI | Return self for chaining |
 
 **Example:**
 
@@ -195,10 +195,10 @@ Get the region vectors and the mode for this interaction
 
 **Returns:**
 
-| Name | Type | Description |
-| - | - | - |
-| region | table | - |
-| mode $\color{#FF0000}{*}$ | [InteractionModes](#interactionmodes) | - |
+| Type | Description |
+| - | - |
+| table | Interaction region |
+| [InteractionModes](#interactionmodes) | Interaction mode |
 
 ---
 
@@ -207,9 +207,9 @@ Get key defined for this interaction
 
 **Returns:**
 
-| Name | Type | Description |
-| - | - | - |
-| key | [Minecraft.keyCode](#minecraftkeycode) | - |
+| Type | Description |
+| - | - |
+| [Minecraft.keyCode](#minecraftkeycode) | Interaction key |
 
 ---
 
@@ -218,9 +218,9 @@ Gets the interaction's hitbox color
 
 **Returns:**
 
-| Name | Type | Description |
-| - | - | - |
-| name | string\|Vector3 | - |
+| Type | Description |
+| - | - |
+| string\|Vector3 | Interaction color |
 
 ---
 
@@ -229,9 +229,9 @@ Gets the interaction's name
 
 **Returns:**
 
-| Name | Type | Description |
-| - | - | - |
-| name | string | - |
+| Type | Description |
+| - | - |
+| string | Interaction name |
 
 ---
 
@@ -240,9 +240,9 @@ Gets swing frequency when interacting
 
 **Returns:**
 
-| Name | Type | Description |
-| - | - | - |
-| name | string | - |
+| Type | Description |
+| - | - |
+| [InteractionSwingFrequency](#interactionswingfrequency) | Interaction swing rate |
 
 ---
 
@@ -251,9 +251,9 @@ Gets a list of players interacting with this interaction
 
 **Returns:**
 
-| Name | Type | Description |
-| - | - | - |
-| players | table | - |
+| Type | Description |
+| - | - |
+| table | Interactors |
 
 ---
 
@@ -262,11 +262,11 @@ Returns the name, position, and owner of the interaction you're looking at
 
 **Returns:**
 
-| Name | Type | Description |
+| Type | Description |
 | - | - | - |
-| name | string | - |
-| position | Vector3 | - |
-| owner | string | - |
+| string | Interaction name |
+| Vector3 | Interaction position |
+| string | Interaction owner |
 
 **Example:**
 
