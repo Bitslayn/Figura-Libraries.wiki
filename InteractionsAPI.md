@@ -94,8 +94,8 @@ $\color{#FF0000}{*}$ required
 | - | - | - |
 | fromVec $\color{#FF0000}{*}$ | Vector3 | First corner |
 | toVec $\color{#FF0000}{*}$ | Vector3 | Second corner |
-| mode $\color{#FF0000}{*}$ | [InteractionModes](#interactionmodes) | - |
-| distance | number | The raycast distance, defaults to 3 |
+| mode $\color{#FF0000}{*}$ | [InteractionModes](#interactionmodes) | How players should interact with this interaction |
+| distance | number | The raycast distance (defaults to 3) |
 
 **Returns:**
 
