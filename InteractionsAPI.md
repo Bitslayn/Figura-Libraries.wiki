@@ -33,9 +33,6 @@ end
 **Alias:** `newInteraction()`
 
 Creates an interaction
-```lua
-create(name)
-```
 
 **Parameters:**
 
@@ -61,9 +58,6 @@ interactions:create("Example")
 
 ### `remove()`
 Removes the interaction
-```lua
-remove()
-```
 
 **Example:**
 
@@ -79,9 +73,6 @@ interactions:Example:remove()
 > Interactions which are registered `interactions.this:update()` must be called in an `events.entity_init()` function! This will be addressed in a future version.
 
 Updates this interaction for everyone, storing it to avatar:store
-```lua
-update()
-```
 
 **Example:**
 
@@ -94,9 +85,6 @@ interactions:Example:update()
 ### `setRegion()`
 
 Set the region vectors and mode for this interaction
-```lua
-setRegion(fromVec, toVec, mode, distance)
-```
 
 **Parameters:**
 
@@ -126,9 +114,6 @@ interactions.setRegionExample:setRegion(vec(0, 0, 0), vec(1, 1, 1), "Hitbox", 3)
 
 ### `setKey()`
 Set the key for this interaction
-```lua
-setKey(key)
-```
 
 **Parameters:**
 
@@ -155,9 +140,6 @@ interactions.setKeyExample:setKey("key.mouse.right")
 
 ### `setColor()`
 Sets the interaction's color for use as a hitbox
-```lua
-setColor(color)
-```
 
 **Parameters:**
 
@@ -184,9 +166,6 @@ interactions.setColorExample:setColor("#ffffff")
 
 ### `setSwing()`
 Sets swing frequency when interacting
-```lua
-setSwing(swing)
-```
 
 **Parameters:**
 
@@ -213,9 +192,6 @@ interactions.setSwingExample:setSwing("Once")
 
 ### `getRegion()`
 Get the region vectors and the mode for this interaction
-```lua
-getRegion()
-```
 
 **Returns:**
 
@@ -228,9 +204,6 @@ getRegion()
 
 ### `getKey()`
 Get key defined for this interaction
-```lua
-getKey()
-```
 
 **Returns:**
 
@@ -242,9 +215,6 @@ getKey()
 
 ### `getColor()`
 Gets the interaction's hitbox color
-```lua
-getColor()
-```
 
 **Returns:**
 
@@ -256,9 +226,6 @@ getColor()
 
 ### `getName()`
 Gets the interaction's name
-```lua
-getName()
-```
 
 **Returns:**
 
@@ -270,9 +237,6 @@ getName()
 
 ### `getSwing()`
 Gets swing frequency when interacting
-```lua
-getSwing()
-```
 
 **Returns:**
 
@@ -284,9 +248,6 @@ getSwing()
 
 ### `getInteractors()`
 Gets a list of players interacting with this interaction
-```lua
-getInteractors()
-```
 
 **Returns:**
 
@@ -298,9 +259,6 @@ getInteractors()
 
 ### `getTargetedInteraction()`
 Returns the name, position, and owner of the interaction you're looking at
-```lua
-getTargetedInteraction()
-```
 
 **Returns:**
 
