@@ -263,7 +263,7 @@ Returns the name, position, and owner of the interaction you're looking at
 **Returns:**
 
 | Type | Description |
-| - | - | - |
+| - | - |
 | string | Interaction name |
 | Vector3 | Interaction position |
 | string | Interaction owner |
