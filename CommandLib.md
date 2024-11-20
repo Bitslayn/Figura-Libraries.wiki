@@ -66,10 +66,8 @@ Removes a command
 local myCommand = commands:createCommand("command")
 myCommand:removeCommand()
 ```
-
----
-
-## Function
+<!-- ~================================================================================~ -->
+## Functions
 ### `setFunction()`
 
 Sets the function of a command
