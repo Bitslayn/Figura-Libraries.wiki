@@ -131,11 +131,163 @@ printTable(myCommand:getFunction())
 
 Removes a command's function
 
+| Type | Description |
+| - | - |
+| CommandLib | Return self for chaining |
+
 **Example:**
 
 ```lua
 local myCommand = commands:createCommand("command"):setFunction(exampleFunction)
 myCommand:removeFunction()
+```
+<!-- ~================================================================================~ -->
+## Info
+### `setInfo()`
+
+Sets this command's info to display in the status box
+
+**Parameters:**
+
+$\color{#FF0000}{*}$ required
+
+| Name | Type | Description |
+| - | - | - |
+| info $\color{#FF0000}{*}$ | string | - |
+
+**Returns:**
+
+| Type | Description |
+| - | - |
+| CommandLib | Return self for chaining |
+
+**Examples:**
+
+```lua
+commands:createCommand("command"):setInfo("My custom command")
+```
+---
+
+### `getInfo()`
+
+Return the command's info
+
+**Returns:**
+
+| Type | Description |
+| - | - |
+| string | - |
+
+**Example:**
+
+```lua
+local myCommand = commands:createCommand("command"):setInfo("My custom command")
+print(myCommand:getInfo())
+```
+
+---
+
+### `removeInfo()`
+
+Removes a command's info
+
+| Type | Description |
+| - | - |
+| CommandLib | Return self for chaining |
+
+**Example:**
+
+```lua
+local myCommand = commands:createCommand("command"):setInfo("My custom command")
+myCommand:removeInfo()
+```
+<!-- ~================================================================================~ -->
+## Tables
+Advanced functions that modify the command table directly. Cannot be chained
+### `commandTable()`
+
+Create a new command or update an existing command
+
+**Parameters:**
+
+$\color{#FF0000}{*}$ required
+
+| Name | Type | Description |
+| - | - | - |
+| p1 $\color{#FF0000}{*}$ | string\|table | Either the name of a table entry or a table itself. Setting this to a table will overwrite all other commands! |
+| p2 | function\|table | Table of subcommands and or fields, or a function |
+
+**Examples:**
+
+```lua
+commands.tables:commandTable("command", {
+  [1] = print, -- Defining either _func or [1] works for assigning the function
+  subcommand = {
+    _func = printTable,
+    _args = { _packed = true } -- Arguments configuration
+  },
+})
+```
+
+```lua
+commands.tables:commandTable({
+  command = {
+    [1] = print, -- Defining either _func or [1] works for assigning the function
+    subcommand = {
+      _func = printTable,
+      _args = { _packed = true }, -- Arguments configuration
+    },
+  },
+  ["another-command"] = {
+    _func = print,
+    ["another-subcommand"] = {
+      -- This command has no function defined so sending `.another-command another-subcommand` will not run a function
+      tertiary = print
+    }
+  }
+})
+```
+
+---
+
+### `getCommandTable()`
+
+Return the table or function of a command
+
+**Parameters:**
+
+| Name | Type | Description |
+| - | - | - |
+| p1 | string\|table | Name of table entry (command), returns entire table of all commands if nothing is entered here |
+
+**Returns:**
+
+| Type | Description |
+| - | - |
+| function\|table | - |
+
+**Example:**
+
+```lua
+printTable(commands.tables:getCommandTable())
+```
+
+---
+
+### `removeCommandTable()`
+
+Removes a command
+
+**Parameters:**
+
+| Name | Type | Description |
+| - | - | - |
+| p1 $\color{#FF0000}{*}$ | string\|table | Name of table entry (command) |
+
+**Example:**
+
+```lua
+commands.tables:removeCommandTable("command")
 ```
 
 ---
