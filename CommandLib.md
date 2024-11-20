@@ -202,6 +202,85 @@ local myCommand = commands:createCommand("command"):setInfo("My custom command")
 myCommand:removeInfo()
 ```
 <!-- ~================================================================================~ -->
+## Configuration
+### `setPrefix()`
+
+Change the command prefix
+Defaults to `.`
+
+**Parameters:**
+
+$\color{#FF0000}{*}$ required
+
+| Name | Type | Description |
+| - | - | - |
+| pfx | string | The prefix to apply. If nil, resets prefix to `.` |
+| persist | boolean | Should the prefix be saved to the config? |
+
+**Example:**
+
+```lua
+commands:setPrefix(".", true)
+```
+
+---
+
+### `getPrefix()`
+
+Return the command prefix
+
+**Returns:**
+
+| Type | Description |
+| - | - |
+| string | - |
+
+**Example:**
+
+```lua
+print(commands:getPrefix())
+```
+
+---
+
+### `setMaxSuggestions()`
+
+Sets the maximum amount of commands that can be displayed at once
+Defaults to `10`
+
+**Parameters:**
+
+$\color{#FF0000}{*}$ required
+
+| Name | Type | Description |
+| - | - | - |
+| num | string | The number of suggestions. If nil, resets count to `10` |
+| persist | boolean | Should this be saved to the config? |
+
+**Example:**
+
+```lua
+commands:setMaxSuggestions(10, true)
+```
+
+---
+
+### `getMaxSuggestions()`
+
+Returns the number of suggestions that can be displayed at once
+
+**Returns:**
+
+| Type | Description |
+| - | - |
+| number | - |
+
+**Example:**
+
+```lua
+print(commands:getMaxSuggestions())
+```
+<!-- ~================================================================================~ -->
 ## Tables
 Advanced functions that modify the command table directly. Cannot be chained
 ### `commandTable()`
