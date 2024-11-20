@@ -45,7 +45,7 @@ Returns a command's table
 
 | Type | Description |
 | - | - |
-| table | - |
+| Table | - |
 
 **Example:**
 
@@ -78,8 +78,8 @@ $\color{#FF0000}{*}$ required
 
 | Name | Type | Description |
 | - | - | - |
-| fun $\color{#FF0000}{*}$ | function | - |
-| packed | boolean | Whether or not to pack arguments into a table before running the function. `Defaults to false` |
+| fun $\color{#FF0000}{*}$ | Function | - |
+| packed | Boolean | Whether or not to pack arguments into a table before running the function. `Defaults to false` |
 
 **Returns:**
 
@@ -116,7 +116,7 @@ Return the function assigned to this command
 
 | Type | Description |
 | - | - |
-| function\|nil | Returns a function if one is assigned |
+| Function\|Nil | Returns a function if one is assigned |
 
 **Example:**
 
@@ -153,7 +153,7 @@ $\color{#FF0000}{*}$ required
 
 | Name | Type | Description |
 | - | - | - |
-| info $\color{#FF0000}{*}$ | string | - |
+| info $\color{#FF0000}{*}$ | String | - |
 
 **Returns:**
 
@@ -176,7 +176,7 @@ Return the command's info
 
 | Type | Description |
 | - | - |
-| string | - |
+| String | - |
 
 **Example:**
 
@@ -214,8 +214,8 @@ $\color{#FF0000}{*}$ required
 
 | Name | Type | Description |
 | - | - | - |
-| pfx | string | The prefix to apply. If nil, resets prefix to `.` |
-| persist | boolean | Should the prefix be saved to the config? |
+| pfx | String | The prefix to apply. If nil, resets prefix to `.` |
+| persist | Boolean | Should the prefix be saved to the config? |
 
 **Example:**
 
@@ -233,7 +233,7 @@ Return the command prefix
 
 | Type | Description |
 | - | - |
-| string | - |
+| String | - |
 
 **Example:**
 
@@ -254,8 +254,8 @@ $\color{#FF0000}{*}$ required
 
 | Name | Type | Description |
 | - | - | - |
-| num | string | The number of suggestions. If nil, resets count to `10` |
-| persist | boolean | Should this be saved to the config? |
+| num | String | The number of suggestions. If nil, resets count to `10` |
+| persist | Boolean | Should this be saved to the config? |
 
 **Example:**
 
@@ -293,8 +293,8 @@ $\color{#FF0000}{*}$ required
 
 | Name | Type | Description |
 | - | - | - |
-| p1 $\color{#FF0000}{*}$ | string\|table | Either the name of a table entry or a table itself. Setting this to a table will overwrite all other commands! |
-| p2 | function\|table | Table of subcommands and or fields, or a function |
+| p1 $\color{#FF0000}{*}$ | String\|Table | Either the name of a table entry or a table itself. Setting this to a table will overwrite all other commands! |
+| p2 | Function\|Table | Table of subcommands and or fields, or a function |
 
 **Examples:**
 
@@ -337,13 +337,13 @@ Return the table or function of a command
 
 | Name | Type | Description |
 | - | - | - |
-| p1 | string\|table | Name of table entry (command), returns entire table of all commands if nothing is entered here |
+| p1 | String\|Table | Name of table entry (command), returns entire table of all commands if nothing is entered here |
 
 **Returns:**
 
 | Type | Description |
 | - | - |
-| function\|table | - |
+| Function\|Table | - |
 
 **Example:**
 
@@ -361,12 +361,23 @@ Removes a command
 
 | Name | Type | Description |
 | - | - | - |
-| p1 $\color{#FF0000}{*}$ | string\|table | Name of table entry (command) |
+| p1 $\color{#FF0000}{*}$ | String\|Table | Name of table entry (command) |
 
 **Example:**
 
 ```lua
 commands.tables:removeCommandTable("command")
 ```
+<!-- ~================================================================================~ -->
+# Enums
+## Tables
+### Metadata
+| Name | Type | Description |
+| - | - | - |
+| _func | Function | Sets the function to run when executing this command |
+| _args | Table | A table that defines how arguments should behave |
 
----
+### _args
+| Name | Type | Description |
+| - | - | - |
+| _packed | Boolean | Whether or not arguments should be passed before being passed to a function. Enable this if your function is able to take a single indexed table as an argument. Defaults to `false` |
