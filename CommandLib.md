@@ -10,6 +10,7 @@ require("CommandLib")
 ```
 <!-- ~================================================================================~ -->
 # Methods
+## Commands
 ### `createCommand()`
 
 Creates a command
@@ -68,6 +69,7 @@ myCommand:removeCommand()
 
 ---
 
+## Function
 ### `setFunction()`
 
 Sets the function of a command
