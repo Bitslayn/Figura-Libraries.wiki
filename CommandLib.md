@@ -280,6 +280,26 @@ Returns the number of suggestions that can be displayed at once
 ```lua
 print(commands:getMaxSuggestions())
 ```
+
+---
+
+### `apply121Hotfix()`
+
+Whether or not to apply the 1.21 hotfix
+
+**Parameters:**
+
+$\color{#FF0000}{*}$ required
+
+| Name | Type | Description |
+| - | - | - |
+| bool $\color{#FF0000}{*}$ | Boolean | - |
+
+**Example:**
+
+```lua
+commands:apply121Hotfix(true)
+```
 <!-- ~================================================================================~ -->
 ## Tables
 Advanced functions that modify the command table directly. Cannot be chained
