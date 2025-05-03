@@ -1,5 +1,3 @@
-FoxAFK is an AFK handler which shows your AFK status and how long you've been AFK for in your nameplate. You will go AFK after 2 minutes of not moving.
-
 # Setup
 
 It is HIGHLY recommended that you install Sumneko's Lua Language Server and GS Figura Docs
