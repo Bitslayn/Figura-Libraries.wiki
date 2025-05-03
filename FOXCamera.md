@@ -6,23 +6,29 @@ Lua Language Server VSCode Extension: https://marketplace.visualstudio.com/items
 
 GS Docs: https://discord.com/channels/1129805506354085959/1144132395906388038
 
-## Step 1. Create a camera
+## Step 1. Create a camera modelpart
 
-You can use the newCamera function to help you create a camera
+Create a modelpart inside your avatar's head or body at eye level. It is generally not recommended for casual play to put your camera in your head group.
+
+![image](https://github.com/user-attachments/assets/24ccfc4f-49b6-41b6-b11e-9305b5c62d4c)
+
+## Step 2. Assign your camera modelpart to a new camera
+
+You can use the newCamera function to help you create a camera. Set the cameraPart to your newly created pivot, and the hiddenPart to your head or what should be hidden in first person.
 
 ```lua
 local CameraAPI = require("FOXCamera")
 
 local myCamera = CameraAPI.newCamera(
-  models.the.path.to.your.camera.part, -- (nil) cameraPart
-  nil, -- (nil) hiddenPart
+  models.model.root.Body.eyePivot, -- (nil) cameraPart
+  models.model.root.Head, -- (nil) hiddenPart
   nil, -- ("PLAYER") parentType
   nil, -- (nil) distance
   nil, -- (1) scale
   nil, -- (false) unlockPos
   nil, -- (false) unlockRot
   nil, -- (true) doCollisions
-  nil, -- (false) doEyeOffset
+  true, -- (false) doEyeOffset
 )
 ```
 
@@ -33,14 +39,13 @@ local CameraAPI = require("FOXCamera")
 
 ---@type Camera
 local myCamera = {
-  cameraPart = models.the.path.to.your.camera.part,
-  hiddenPart = models.the.path.to.your.hidden.part,
-  doEyeOffset = true,
-  distance = 8
+  cameraPart = models.model.root.Body.eyePivot,
+  hiddenPart = models.model.root.Head,
+  doEyeOffset = true
 }
 ```
 
-## Step 2. Apply the camera
+## Step 3. Apply the your camera
 
 Multiple cameras can be defined, and then applied. Only one camera can be applied at once
 
@@ -48,7 +53,7 @@ Multiple cameras can be defined, and then applied. Only one camera can be applie
 CameraAPI.setCamera(myCamera)
 ```
 
-## Step 3. Changing configuration
+## Step 4. Changing your camera's configuration after applying
 
 You can change the camera's configs at any point by modifying the camera's variables
 
@@ -57,6 +62,7 @@ You do not have to apply the camera again to make changes to configs. If you mod
 ```lua
 myCamera.doEyeOffset = true
 myCamera.distance = 8
+myCamera.doCollisions = false
 ```
 
 # Functions
