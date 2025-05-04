@@ -29,6 +29,7 @@ local myCamera = CameraAPI.newCamera(
   nil, -- (false) unlockRot
   nil, -- (true) doCollisions
   true, -- (false) doEyeOffset
+  nil, -- (false) doEyeRotation
   nil, -- (true) doLerpH
   nil, -- (true) doLerpV
   nil, -- (vec(0, 0, 0)) offsetGlobalPos
@@ -91,6 +92,7 @@ $\color{#FF0000}{*}$ required
 | unlockRot       | boolean                        | Unlocks the camera's rotation to follow the modelpart's rotation.                                                                    |
 | doCollisions    | boolean                        | Prevents the camera from passing through solid blocks.                                                                               |
 | doEyeOffset     | boolean                        | Moves the player's eye offset with the camera.                                                                                       |
+| doEyeRotation   | boolean                        | Rotates the player's eye offset with the camera rotation. Only applied when doEyeOffset is also set to true                          |
 | doLerpH         | boolean                        | If the camera's horizontal position is lerped to the modelpart. Only applied with the PLAYER camera parent type                      |
 | doLerpV         | boolean                        | If the camera's vertical position is lerped to the modelpart. Only applied with the PLAYER camera parent type                        |
 | offsetGlobalPos | Vector3                        | Offsets the camera relative to the world. Uses world coordinates. Applied even if unlockPos is set to false.                         |
@@ -116,6 +118,7 @@ local myCamera = CameraAPI.newCamera(
   nil, -- (false) unlockRot
   nil, -- (true) doCollisions
   true, -- (false) doEyeOffset
+  nil, -- (false) doEyeRotation
   nil, -- (true) doLerpH
   nil, -- (true) doLerpV
   nil, -- (vec(0, 0, 0)) offsetGlobalPos
@@ -229,6 +232,14 @@ Prevents the camera from passing through solid blocks
 ## `doEyeOffset`
 
 Moves the player's eye offset with the camera
+
+| Type    | Default |
+| ------- | ------- |
+| boolean | false   |
+
+## `doEyeRotation`
+
+Rotates the player's eye offset with the camera rotation. Only applied when doEyeOffset is also set to true
 
 | Type    | Default |
 | ------- | ------- |
