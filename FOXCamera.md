@@ -29,6 +29,11 @@ local myCamera = CameraAPI.newCamera(
   nil, -- (false) unlockRot
   nil, -- (true) doCollisions
   true, -- (false) doEyeOffset
+  nil, -- (true) doLerpH
+  nil, -- (true) doLerpV
+  nil, -- (vec(0, 0, 0)) offsetGlobalPos
+  nil, -- (vec(0, 0, 0)) offsetLocalPos
+  nil, -- (vec(0, 0, 0)) offsetRot
 )
 ```
 
@@ -75,17 +80,22 @@ Generates a camera table to use in `<CameraAPI>.setCamera()`
 
 $\color{#FF0000}{*}$ required
 
-| Name         | Type                           | Description                                                                                                                          |
-| ------------ | ------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------ |
-| cameraPart   | ModelPart $\color{#FF0000}{*}$ | The modelpart which the camera will follow. You would usually want this to be a pivot inside your body positioned at eye level.      |
-| hiddenPart   | ModelPart                      | The modelpart which will become hidden in first person. You would usually want this to be your head group.                           |
-| parentType   | Camera.parentType              | What the camera is following. Set to `"WORLD"` if the camera isn't meant to follow the player or isn't attached to the player model. |
-| distance     | number                         | The distance to move the camera out in third person.                                                                                 |
-| scale        | number                         | The camera's scale, used for camera collisions and setting the camera matrix scale on 1.20.6 and above.                              |
-| unlockPos    | boolean                        | Unlocks the camera's horizontal movement to follow the modelpart's position.                                                         |
-| unlockRot    | boolean                        | Unlocks the camera's rotation to follow the modelpart's rotation.                                                                    |
-| doCollisions | boolean                        | Prevents the camera from passing through solid blocks.                                                                               |
-| doEyeOffset  | boolean                        | Moves the player's eye offset with the camera.                                                                                       |
+| Name            | Type                           | Description                                                                                                                          |
+| --------------- | ------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------ |
+| cameraPart      | ModelPart $\color{#FF0000}{*}$ | The modelpart which the camera will follow. You would usually want this to be a pivot inside your body positioned at eye level.      |
+| hiddenPart      | ModelPart                      | The modelpart which will become hidden in first person. You would usually want this to be your head group.                           |
+| parentType      | Camera.parentType              | What the camera is following. Set to `"WORLD"` if the camera isn't meant to follow the player or isn't attached to the player model. |
+| distance        | number                         | The distance to move the camera out in third person.                                                                                 |
+| scale           | number                         | The camera's scale, used for camera collisions, and position offsets                                                                 |
+| unlockPos       | boolean                        | Unlocks the camera's horizontal movement to follow the modelpart's position.                                                         |
+| unlockRot       | boolean                        | Unlocks the camera's rotation to follow the modelpart's rotation.                                                                    |
+| doCollisions    | boolean                        | Prevents the camera from passing through solid blocks.                                                                               |
+| doEyeOffset     | boolean                        | Moves the player's eye offset with the camera.                                                                                       |
+| doLerpH         | boolean                        | If the camera's horizontal position is lerped to the modelpart. Only applied with the PLAYER camera parent type                      |
+| doLerpV         | boolean                        | If the camera's vertical position is lerped to the modelpart. Only applied with the PLAYER camera parent type                        |
+| offsetGlobalPos | Vector3                        | Offsets the camera relative to the world. Uses world coordinates. Applied even if unlockPos is set to false.                         |
+| offsetLocalPos  | Vector3                        | Offsets the camera relative to the modelpart. Uses blockbench coordinates. Applied even if unlockPos is set to false.                |
+| offsetRot       | Vector3                        | Offsets the camera rotation. Applied even if unlockRot is set to false.                                                              |
 
 **Returns:**
 
@@ -105,7 +115,12 @@ local myCamera = CameraAPI.newCamera(
   nil, -- (false) unlockPos
   nil, -- (false) unlockRot
   nil, -- (true) doCollisions
-  nil, -- (false) doEyeOffset
+  true, -- (false) doEyeOffset
+  nil, -- (true) doLerpH
+  nil, -- (true) doLerpV
+  nil, -- (vec(0, 0, 0)) offsetGlobalPos
+  nil, -- (vec(0, 0, 0)) offsetLocalPos
+  nil, -- (vec(0, 0, 0)) offsetRot
 )
 ```
 
@@ -181,7 +196,7 @@ The distance to move the camera out in third person
 
 ## `scale`
 
-The camera's scale, used for camera collisions and setting the camera matrix scale on 1.20.6 and above
+The camera's scale, used for camera collisions, and position offsets
 
 | Type   | Default |
 | ------ | ------- |
@@ -218,3 +233,43 @@ Moves the player's eye offset with the camera
 | Type    | Default |
 | ------- | ------- |
 | boolean | false   |
+
+## `doLerpH`
+
+If the camera's horizontal position is lerped to the modelpart. Only applied with the PLAYER camera parent type
+
+| Type    | Default |
+| ------- | ------- |
+| boolean | true    |
+
+## `doLerpV`
+
+If the camera's vertical position is lerped to the modelpart. Only applied with the PLAYER camera parent type
+
+| Type    | Default |
+| ------- | ------- |
+| boolean | true    |
+
+## `offsetGlobalPos`
+
+Offsets the camera relative to the world. Uses world coordinates. Applied even if unlockPos is set to false.
+
+| Type    | Default      |
+| ------- | ------------ |
+| Vector3 | vec(0, 0, 0) |
+
+## `offsetLocalPos`
+
+Offsets the camera relative to the modelpart. Uses blockbench coordinates. Applied even if unlockPos is set to false.
+
+| Type    | Default      |
+| ------- | ------------ |
+| Vector3 | vec(0, 0, 0) |
+
+## `offsetRot`
+
+Offsets the camera rotation. Applied even if unlockRot is set to false.
+
+| Type    | Default      |
+| ------- | ------------ |
+| Vector3 | vec(0, 0, 0) |
