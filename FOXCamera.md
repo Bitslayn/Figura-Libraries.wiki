@@ -196,7 +196,7 @@ local myCamera = CameraAPI.newPresetCamera(
 
 ### `setCamera()`
 
-Sets the active camera
+Sets the active camera. When no camera is given, this disables FOXCamera, using the vanilla camera instead.
 
 **Parameters:**
 
