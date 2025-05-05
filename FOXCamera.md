@@ -188,6 +188,8 @@ end
 Moves the currently active camera to your shoulder when you're in third person
 
 ```lua
+local FOXCamera = require("Scripts.Libs.FOX.FOXCamera")
+
 function events.render()
   local appliedCamera = FOXCamera.getCamera()
   if not appliedCamera then return end -- If there's no camera applied, don't move the camera to the player's shoulder
