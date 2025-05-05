@@ -43,9 +43,9 @@ You can view more information about the other arguments in this function [here](
 local CameraAPI = require("FOXCamera")
 
 local myCamera = CameraAPI.newPresetCamera(
+  "CASUAL", -- (nil) preset
   models.model.root.Body.eyePivot, -- (nil) cameraPart
-  models.model.root.Head, -- (nil) hiddenPart
-  "CASUAL" -- (nil) preset
+  models.model.root.Head -- (nil) hiddenPart
 )
 ```
 
@@ -174,9 +174,9 @@ $\color{#FF0000}{*}$ required
 
 | Name       | Type                                | Description                                                                                                                     |
 | ---------- | ----------------------------------- | ------------------------------------------------------------------------------------------------------------------------------- |
+| preset     | Camera.presets $\color{#FF0000}{*}$ | The preset to apply to this camera. The available presets are `CASUAL`, `PRO`, and `WORLD`                                      |
 | cameraPart | ModelPart $\color{#FF0000}{*}$      | The modelpart which the camera will follow. You would usually want this to be a pivot inside your body positioned at eye level. |
 | hiddenPart | ModelPart                           | The modelpart which will become hidden in first person. You would usually want this to be your head group.                      |
-| preset     | Camera.presets $\color{#FF0000}{*}$ | The preset to apply to this camera. The available presets are `CASUAL`, `PRO`, and `WORLD`                                      |
 
 **Returns:**
 
@@ -188,9 +188,9 @@ $\color{#FF0000}{*}$ required
 local CameraAPI = require("FOXCamera")
 
 local myCamera = CameraAPI.newPresetCamera(
+  "CASUAL", -- (nil) preset
   models.the.path.to.your.camera.part, -- (nil) cameraPart
-  nil, -- (nil) hiddenPart
-  "CASUAL" -- (nil) preset
+  nil -- (nil) hiddenPart
 )
 ```
 
