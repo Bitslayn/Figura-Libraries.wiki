@@ -183,6 +183,19 @@ function events.render(delta)
 end
 ```
 
+## Shoulder surfing
+
+Moves the currently active camera to your shoulder when you're in third person
+
+```lua
+function events.render()
+  local appliedCamera = FOXCamera.getCamera()
+  if not appliedCamera then return end -- If there's no camera applied, don't move the camera to the player's shoulder
+  local x = renderer:isFirstPerson() and 0 or 10
+  appliedCamera.offsetLocalPos = vec(x, 0, 0)
+end
+```
+
 # Functions
 
 ### `newCamera()`
