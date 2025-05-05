@@ -161,7 +161,7 @@ local target = 4
 function events.mouse_scroll(dir)
   -- Check if you're holding alt, are not in a GUI, and are in third person
   if not holdingAlt or renderer:isFirstPerson() or host:getScreen() or action_wheel:isEnabled() then return end
-  target = math.max(0, target - dir) -- Prevent the distance from going below 0
+  target = math.clamp(target - (dir * math.max(1, target) / 4), 0, 128) -- Prevent the distance from going below 0 and above 128
   return true -- Prevent the hotbar from scrolling
 end
 
