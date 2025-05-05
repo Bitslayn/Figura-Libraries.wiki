@@ -102,6 +102,87 @@ You can also disable the currently applied camera and go back to the vanilla one
 CameraAPI.setCamera(myCamera)
 ```
 
+# Examples
+
+## Toggle between two cameras
+
+Toggle between a CASUAL camera and a PRO camera when pressing F7
+
+You need to change what modelparts are indexed for this to work
+
+```lua
+local FOXCamera = require("Scripts.Libs.FOX.FOXCamera")
+
+-- Define the modelparts
+
+local root = models.model.root
+
+local eyeCasual = root.Body.EyePivot -- Pivot parented to body for casual preset
+local eyePro = root.Head.EyePivot -- Pivot parented to head for pro preset
+local head = PlayerModel.Neck -- Group that will be hidden in first person
+
+-- Create the cameras
+
+local casualCamera = FOXCamera.newPresetCamera("CASUAL", eyeCasual, head)
+local proCamera = FOXCamera.newPresetCamera("PRO", eyePro, head)
+
+-- Apply the default camera
+
+FOXCamera.setCamera(casualCamera)
+
+-- Keybind for toggling between cameras
+
+local usingPro = false
+keybinds:newKeybind("Switch camera mode", "key.keyboard.f7"):onPress(function()
+  usingPro = not usingPro
+  FOXCamera.setCamera(usingPro and proCamera or casualCamera)
+end)
+```
+
+## Scroll the camera distance
+
+Use the scroll wheel while holding left alt to scroll the camera distance of the active camera
+
+Nothing needs to be changed about this code for it to work
+
+```lua
+local FOXCamera = require("Scripts.Libs.FOX.FOXCamera")
+
+-- Keybind that must be held to scroll
+
+local holdingAlt = false
+local altKey = keybinds:newKeybind("Distance scroll keybind"):setKey("key.keyboard.left.alt")
+altKey.press = function() holdingAlt = true end
+altKey.release = function() holdingAlt = true end
+
+-- Set the target distance by scrolling while holding alt
+
+local target = 4
+function events.mouse_scroll(dir)
+  -- Check if you're holding alt, are not in a GUI, and are in third person
+  if not holdingAlt or renderer:isFirstPerson() or host:getScreen() or action_wheel:isEnabled() then return end
+  target = math.max(0, target - dir) -- Prevent the distance from going below 0
+  return true -- Prevent the hotbar from scrolling
+end
+
+-- Lerp the distance
+
+local old, new = 4, 4
+function events.tick()
+  old = new
+  new = math.lerp(new, target, 0.5)
+end
+
+-- Apply the distance
+
+function events.render(delta)
+  local lerped = math.lerp(old, new, delta)
+  local appliedCamera = FOXCamera.getCamera()
+  if not appliedCamera then return end -- If there's no camera applied, don't set the distance
+  appliedCamera.distance = lerped
+end
+```
+
 # Functions
 
 ### `newCamera()`
