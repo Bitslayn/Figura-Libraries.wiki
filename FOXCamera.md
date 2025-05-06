@@ -8,7 +8,7 @@ GS Docs: https://discord.com/channels/1129805506354085959/1144132395906388038
 
 ## Step 1. Create a camera modelpart
 
-Create a modelpart inside your avatar's head or body at eye level. It is generally not recommended for casual play to put your camera in your head group.
+Create a modelpart inside your avatar's head or body at eye level. It is generally not recommended for casual play to put your camera in your head group
 
 ![image](https://github.com/user-attachments/assets/24ccfc4f-49b6-41b6-b11e-9305b5c62d4c)
 
@@ -29,13 +29,17 @@ There are three methods of doing this; generating from a preset, generating by g
 
 ### From a preset
 
-You can use the newPresetCamera function to help you create a camera from a config. Set the cameraPart to your newly created pivot, and the hiddenPart to your head or what should be hidden in first person.
+You can use the newPresetCamera function to help you create a camera from a config. Set the cameraPart to your newly created pivot, and the hiddenPart to your head or what should be hidden in first person
 
-`CASUAL` - A preset optimized for casual play. Has a near-vanilla feel with crouching and crawling. Recommended to use this with a modelpart placed inside the body at eye level.
+`CASUAL` - A preset optimized for casual play. Has a near-vanilla feel with crouching and crawling. Recommended to use this with a modelpart placed inside the body at eye level
 
-`PRO` - A preset optimized for a gimbal locked camera. Recommended to use this with a modelpart placed inside the head.
+`CASUAL_FAIR` - Same as CASUAL, but disables offseting the eye pivot
 
-`WORLD` - A preset optimized for animations or drones. Recommended to use with world modelparts.
+`PRO` - A preset optimized for a gimbal locked camera. Recommended to use this with a modelpart placed inside the head
+
+`PRO_FAIR` - Same as PRO, but disables offseting the eye pivot
+
+`WORLD` - A preset optimized for animations or drones. Recommended to use with world modelparts
 
 You can view more information about the other arguments in this function [here](#newpresetcamera)
 
@@ -51,7 +55,7 @@ local myCamera = CameraAPI.newPresetCamera(
 
 ### Using your own configuration
 
-You can use the newCamera function to help you create a camera. Set the cameraPart to your newly created pivot, and the hiddenPart to your head or what should be hidden in first person.
+You can use the newCamera function to help you create a camera. Set the cameraPart to your newly created pivot, and the hiddenPart to your head or what should be hidden in first person
 
 Then give any optional configs you want. You can view more information about each argument [here](#newcamera)
 
@@ -71,9 +75,9 @@ local myCamera = CameraAPI.newCamera(
   nil, -- (false) doEyeRotation
   nil, -- (true) doLerpH
   nil, -- (true) doLerpV
-  nil, -- (vec(0, 0, 0)) offsetGlobalPos
-  nil, -- (vec(0, 0, 0)) offsetLocalPos
+  nil, -- (vec(0, 0, 0)) offsetPos
   nil, -- (vec(0, 0, 0)) offsetRot
+  nil, -- ("CAMERA") offsetSpace
 )
 ```
 
@@ -193,8 +197,8 @@ local FOXCamera = require("Scripts.Libs.FOX.FOXCamera")
 function events.render()
   local appliedCamera = FOXCamera.getCamera()
   if not appliedCamera then return end -- If there's no camera applied, don't move the camera to the player's shoulder
-  local x = renderer:isFirstPerson() and 0 or 10
-  appliedCamera.offsetLocalPos = vec(x, 0, 0)
+  local x = renderer:isFirstPerson() and 0 or 0.5
+  appliedCamera.offsetPos = vec(x, 0, 0)
 end
 ```
 
@@ -208,23 +212,23 @@ Generates a new camera with the given configurations
 
 $\color{#FF0000}{*}$ required
 
-| Name            | Type                           | Description                                                                                                                        |
-| --------------- | ------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------- |
-| cameraPart      | ModelPart $\color{#FF0000}{*}$ | The modelpart which the camera will follow. You would usually want this to be a pivot inside your body positioned at eye level.    |
-| hiddenPart      | ModelPart                      | The modelpart which will become hidden in first person. You would usually want this to be your head group.                         |
-| parentType      | Camera.parentType              | What the camera is following. Set to `WORLD` if the camera isn't meant to follow the player or isn't attached to the player model. |
-| distance        | number                         | The distance to move the camera out in third person.                                                                               |
-| scale           | number                         | The camera's scale, used for camera collisions, and position offsets                                                               |
-| unlockPos       | boolean                        | Unlocks the camera's horizontal movement to follow the modelpart's position.                                                       |
-| unlockRot       | boolean                        | Unlocks the camera's rotation to follow the modelpart's rotation.                                                                  |
-| doCollisions    | boolean                        | Prevents the camera from passing through solid blocks.                                                                             |
-| doEyeOffset     | boolean                        | Moves the player's eye offset with the camera.                                                                                     |
-| doEyeRotation   | boolean                        | Rotates the player's eye offset with the camera rotation. Only applied when doEyeOffset is also set to true                        |
-| doLerpH         | boolean                        | If the camera's horizontal position is lerped to the modelpart. Only applied with the PLAYER camera parent type                    |
-| doLerpV         | boolean                        | If the camera's vertical position is lerped to the modelpart. Only applied with the PLAYER camera parent type                      |
-| offsetGlobalPos | Vector3                        | Offsets the camera relative to the world. Uses world coordinates. Applied even if unlockPos is set to false.                       |
-| offsetLocalPos  | Vector3                        | Offsets the camera relative to the modelpart. Uses blockbench coordinates. Applied even if unlockPos is set to false.              |
-| offsetRot       | Vector3                        | Offsets the camera rotation. Applied even if unlockRot is set to false.                                                            |
+| Name          | Type                           | Description                                                                                                                    |
+| ------------- | ------------------------------ | ------------------------------------------------------------------------------------------------------------------------------ |
+| cameraPart    | ModelPart $\color{#FF0000}{*}$ | The modelpart which the camera will follow. You would usually want this to be a pivot inside your body positioned at eye level |
+| hiddenPart    | ModelPart                      | The modelpart which will become hidden in first person. You would usually want this to be your head group                      |
+| parentType    | Camera.parentType              | What the camera is following, whether it be a player part or a world part. This should reflect the modelpart parent type       |
+| distance      | number                         | The distance to move the camera out in third person                                                                            |
+| scale         | number                         | The camera's scale, used for camera collisions, and position offsets                                                           |
+| unlockPos     | boolean                        | Unlocks the camera's horizontal movement to follow the modelpart's position                                                    |
+| unlockRot     | boolean                        | Unlocks the camera's rotation to follow the modelpart's rotation                                                               |
+| doCollisions  | boolean                        | Prevents the camera from passing through solid blocks                                                                          |
+| doEyeOffset   | boolean                        | Moves the player's eye offset with the camera                                                                                  |
+| doEyeRotation | boolean                        | Rotates the player's eye offset with the camera rotation. Only applied when doEyeOffset is also set to true                    |
+| doLerpH       | boolean                        | If the camera's horizontal position is lerped to the modelpart. Only applied with the PLAYER camera parent type                |
+| doLerpV       | boolean                        | If the camera's vertical position is lerped to the modelpart. Only applied with the PLAYER camera parent type                  |
+| offsetPos     | Vector3                        | Offsets the camera position. Uses the space defined in `offsetSpace`. Applied even if unlockPos is set to false                |
+| offsetRot     | Vector3                        | Offsets the camera rotation. Applied even if unlockRot is set to false                                                         |
+| offsetSpace   | Camera.offsetSpace             | The space which offsets are applied relative to                                                                                |
 
 **Returns:**
 
@@ -248,9 +252,9 @@ local myCamera = CameraAPI.newCamera(
   nil, -- (false) doEyeRotation
   nil, -- (true) doLerpH
   nil, -- (true) doLerpV
-  nil, -- (vec(0, 0, 0)) offsetGlobalPos
-  nil, -- (vec(0, 0, 0)) offsetLocalPos
+  nil, -- (vec(0, 0, 0)) offsetPos
   nil, -- (vec(0, 0, 0)) offsetRot
+  nil, -- ("CAMERA") offsetSpace
 )
 ```
 
@@ -258,21 +262,25 @@ local myCamera = CameraAPI.newCamera(
 
 Generates a new camera from a preset
 
-`CASUAL` - A preset optimized for casual play. Has a near-vanilla feel with crouching and crawling. Recommended to use this with a modelpart placed inside the body at eye level.
+`CASUAL` - A preset optimized for casual play. Has a near-vanilla feel with crouching and crawling. Recommended to use this with a modelpart placed inside the body at eye level
 
-`PRO` - A preset optimized for a gimbal locked camera. Recommended to use this with a modelpart placed inside the head.
+`CASUAL_FAIR` - Same as CASUAL, but disables offseting the eye pivot
 
-`WORLD` - A preset optimized for animations or drones. Recommended to use with world modelparts.
+`PRO` - A preset optimized for a gimbal locked camera. Recommended to use this with a modelpart placed inside the head
+
+`PRO_FAIR` - Same as PRO, but disables offseting the eye pivot
+
+`WORLD` - A preset optimized for animations or drones. Recommended to use with world modelparts
 
 **Parameters:**
 
 $\color{#FF0000}{*}$ required
 
-| Name       | Type                                | Description                                                                                                                     |
-| ---------- | ----------------------------------- | ------------------------------------------------------------------------------------------------------------------------------- |
-| preset     | Camera.presets $\color{#FF0000}{*}$ | The preset to apply to this camera. The available presets are `CASUAL`, `PRO`, and `WORLD`                                      |
-| cameraPart | ModelPart $\color{#FF0000}{*}$      | The modelpart which the camera will follow. You would usually want this to be a pivot inside your body positioned at eye level. |
-| hiddenPart | ModelPart                           | The modelpart which will become hidden in first person. You would usually want this to be your head group.                      |
+| Name       | Type                                | Description                                                                                                                    |
+| ---------- | ----------------------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
+| preset     | Camera.presets $\color{#FF0000}{*}$ | The preset to apply to this camera. The available presets are `CASUAL`, `PRO`, and `WORLD`                                     |
+| cameraPart | ModelPart $\color{#FF0000}{*}$      | The modelpart which the camera will follow. You would usually want this to be a pivot inside your body positioned at eye level |
+| hiddenPart | ModelPart                           | The modelpart which will become hidden in first person. You would usually want this to be your head group                      |
 
 **Returns:**
 
@@ -292,7 +300,9 @@ local myCamera = CameraAPI.newPresetCamera(
 
 ### `setCamera()`
 
-Sets the active camera. When no camera is given, this disables FOXCamera, using the vanilla camera instead.
+Sets the active camera
+
+When no camera is given, this disables FOXCamera, using the vanilla camera instead
 
 **Parameters:**
 
@@ -308,7 +318,9 @@ CameraAPI.setCamera(myCamera)
 
 ### `getCamera()`
 
-Gets the camera currently active
+Gets the camera currently active. Useful for changing the configuration of a currently active camera
+
+Returns nil if none is active
 
 **Returns:**
 
@@ -344,9 +356,11 @@ The modelpart which will become hidden in first person. You would usually want t
 
 ## `parentType`
 
-What the camera is following. This should be set to `"WORLD"` if the camera isn't meant to follow the player, or isn't attached to the player model
+What the camera is following, whether it be a player part or a world part. This should reflect the modelpart parent type
 
-Takes a string, either "PLAYER" or "WORLD"
+`PLAYER` - Applies optimizations meant for cameras attached to the player
+
+`WORLD` - Applies optimizations meant for cameras attached to a world modelpart
 
 | Type              | Default  |
 | ----------------- | -------- |
@@ -424,17 +438,9 @@ If the camera's vertical position is lerped to the modelpart. Only applied with 
 | ------- | ------- |
 | boolean | true    |
 
-## `offsetGlobalPos`
+## `offsetPos`
 
-Offsets the camera relative to the world. Uses world coordinates. Applied even if unlockPos is set to false.
-
-| Type    | Default      |
-| ------- | ------------ |
-| Vector3 | vec(0, 0, 0) |
-
-## `offsetLocalPos`
-
-Offsets the camera relative to the modelpart. Uses blockbench coordinates. Applied even if unlockPos is set to false.
+Offsets the camera position. Uses the space defined in `offsetSpace`. Applied even if unlockPos is set to false
 
 | Type    | Default      |
 | ------- | ------------ |
@@ -442,8 +448,22 @@ Offsets the camera relative to the modelpart. Uses blockbench coordinates. Appli
 
 ## `offsetRot`
 
-Offsets the camera rotation. Applied even if unlockRot is set to false.
+Offsets the camera rotation. Applied even if unlockRot is set to false
 
 | Type    | Default      |
 | ------- | ------------ |
 | Vector3 | vec(0, 0, 0) |
+
+## `offsetSpace`
+
+The space which offsets are applied relative to
+
+`LOCAL` - Offsets the camera relative to the modelpart. Uses blockbench coordinates
+
+`WORLD` - Offsets the camera relative to the world. Uses world coordinates
+
+`CAMERA` - Offsets the camera relative to the camera. Uses world coordinates
+
+| Type               | Default  |
+| ------------------ | -------- |
+| Camera.offsetSpace | "CAMERA" |
