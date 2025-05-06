@@ -187,6 +187,8 @@ function events.render(delta)
 end
 ```
 
+![2025-05-06 11-34-54](https://github.com/user-attachments/assets/a3510d52-5d1b-4f43-a724-1c47573f9b8b)
+
 ## Shoulder surfing
 
 Moves the currently active camera to your shoulder when you're in third person
@@ -201,6 +203,8 @@ function events.render()
   appliedCamera.offsetPos = vec(x, 0, 0)
 end
 ```
+
+<img src="https://github.com/user-attachments/assets/297d43b6-ecc4-4230-804e-802c59dd6586" width="600px">
 
 # Functions
 
