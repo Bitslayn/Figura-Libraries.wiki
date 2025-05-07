@@ -206,6 +206,43 @@ end
 
 <img src="https://github.com/user-attachments/assets/297d43b6-ecc4-4230-804e-802c59dd6586" width="600px">
 
+## Orthographic camera
+
+Makes the camera orthographic in third person
+
+Won't work without some adjusting if you use this with the scroll distance example above
+
+```lua
+-- Create a camera, disabling collisions, and moving the camera up to eye level.
+
+---@type Camera
+local orthographicCamera = {
+  cameraPart = models,
+
+  doCollisions = false,
+  doEyeOffset = true,
+
+  offsetSpace = "LOCAL",
+  offsetPos = vec(0, 24, 0)
+}
+
+FOXCamera.setCamera(orthographicCamera)
+
+-- Make orthographic projection mode only enabled in third person
+
+local wasThirdPerson
+function events.tick()
+  local isThirdPerson = not renderer:isFirstPerson()
+  if wasThirdPerson == isThirdPerson then return end
+  wasThirdPerson = isThirdPerson
+
+  orthographicCamera.distance = isThirdPerson and 100 or 1
+  renderer:fov(isThirdPerson and 0.1 or nil)
+end
+```
+
+<img src="https://github.com/user-attachments/assets/431ab6e3-a6b0-4b38-a119-61a874c3f4bf" width="600px">
+
 # Functions
 
 ### `newCamera()`
