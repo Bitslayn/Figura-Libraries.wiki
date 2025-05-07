@@ -157,7 +157,7 @@ local FOXCamera = require("Scripts.Libs.FOX.FOXCamera")
 local holdingAlt = false
 local altKey = keybinds:newKeybind("Distance scroll keybind"):setKey("key.keyboard.left.alt")
 altKey.press = function() holdingAlt = true end
-altKey.release = function() holdingAlt = true end
+altKey.release = function() holdingAlt = false end
 
 -- Set the target distance by scrolling while holding alt
 
