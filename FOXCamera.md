@@ -208,7 +208,7 @@ end
 
 ## Orthographic camera
 
-Makes the camera orthographic in third person
+Makes the camera orthographic
 
 Won't work without some adjusting if you use this with the scroll distance example above
 
@@ -240,8 +240,6 @@ function events.tick()
   renderer:fov(isThirdPerson and 0.1 or nil)
 end
 ```
-
-<img src="https://github.com/user-attachments/assets/431ab6e3-a6b0-4b38-a119-61a874c3f4bf" width="600px">
 
 # Functions
 
@@ -508,3 +506,30 @@ The space which offsets are applied relative to
 | Type               | Default  |
 | ------------------ | -------- |
 | Camera.offsetSpace | "CAMERA" |
+
+# Fields
+
+## `attributes`
+
+A table that stores vanilla attributes used by the library.
+
+| Name           | Type   | Description                                                        |
+| -------------- | ------ | ------------------------------------------------------------------ |
+| cameraDistance | number | Changeable using attributes in 1.21.6, the vanilla camera distance |
+| scale          | number | The player's physical scale set by Pehkui and vanilla.             |
+
+## `isActive`
+
+A boolean that says whether any camera is applied.
+
+## `isRendering`
+
+A boolean that says if the active camera modelpart is rendering at all. This is usually the case when in first person with the paper doll disabled.
+
+Becomes nil if no camera is applied.
+
+## `isCulled`
+
+A boolean that says if the active camera modelpart is culled. This is usually the case when going into F1, or your modelpart is hidden, but can have other reasons.
+
+Becomes nil if no camera is applied.
