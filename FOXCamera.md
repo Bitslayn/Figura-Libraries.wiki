@@ -16,8 +16,7 @@ It is designed to support three major use cases:
 > - Using an entity culling mod may cause your camera to lock up if your player ever gets culled by it.
 > - There is a very rare issue that can happen when unlocking camera rotations, which cause your camera to spin uncontrollably. If you do experience this issue, PLEASE report it.
 
-> [!CAUTION]
-> **Using "unfair" presets can be detected by servers with anti-cheat and could get you banned.** You could use [Katt Dynamic Crosshair](https://github.com/KitCat962/Figura-DynamicCrosshair), another Figura library, to move the crosshair instead in these situations.
+> [!CAUTION] > **Using "unfair" presets can be detected by servers with anti-cheat and could get you banned.** You could use [Katt Dynamic Crosshair](https://github.com/KitCat962/Figura-DynamicCrosshair), another Figura library, to move the crosshair instead in these situations.
 
 # List of Features
 
@@ -365,18 +364,24 @@ local myCamera = CameraAPI.newPresetCamera(
 
 Sets the active camera
 
-When no camera is given, this disables FOXCamera, using the vanilla camera instead
+Camera easing will not happen when disabling the camera by giving nil
 
 **Parameters:**
 
 $\color{#FF0000}{*}$ required
 
-| Name   | Type   | Description |
-| ------ | ------ | ----------- |
-| camera | Camera | -           |
+| Name     | Type     | Description                                                      |
+| -------- | -------- | ---------------------------------------------------------------- |
+| camera   | Camera   | -                                                                |
+| lerpTick | number   | How many ticks to ease the camera when switching between cameras |
+| easeFunc | function | The ease function, uses easeInOutCubic if none is defined        |
 
 ```lua
-CameraAPI.setCamera(myCamera)
+local function easeInOutCubic(x)
+  return x < 0.5 and 4 * x * x * x or 1 - math.pow(-2 * x + 2, 3) / 2
+end
+
+CameraAPI.setCamera(myCamera, 10, easeInOutCubic)
 ```
 
 ## `getCamera()`
