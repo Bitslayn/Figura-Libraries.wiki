@@ -243,7 +243,7 @@ end
 
 # Functions
 
-### `newCamera()`
+## `newCamera()`
 
 Generates a new camera with the given configurations
 
@@ -297,7 +297,7 @@ local myCamera = CameraAPI.newCamera(
 )
 ```
 
-### `newPresetCamera()`
+## `newPresetCamera()`
 
 Generates a new camera from a preset
 
@@ -337,7 +337,7 @@ local myCamera = CameraAPI.newPresetCamera(
 )
 ```
 
-### `setCamera()`
+## `setCamera()`
 
 Sets the active camera
 
@@ -355,7 +355,7 @@ $\color{#FF0000}{*}$ required
 CameraAPI.setCamera(myCamera)
 ```
 
-### `getCamera()`
+## `getCamera()`
 
 Gets the camera currently active. Useful for changing the configuration of a currently active camera
 
