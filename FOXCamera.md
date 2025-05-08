@@ -1,10 +1,43 @@
+**FOXCamera** is a library that makes it easy for players to control the camera by targeting a modelpart.
+
+It is designed to support three major use cases:
+
+- **Vanilla-feeling:** Cameras that feel similar to vanilla gameplay, following the avatar's visual height while fixing issues like the camera clipping into floors or walls. Use the `CASUAL` or `CASUAL_FAIR` presets for these scenarios.
+
+- **Quake:** Cameras that are gimbal-locked but still follow the player’s movement. This includes similar fixes to the casual camera. It can be used in conjunction with player lean scripts. Use the `PRO` or `PRO_FAIR` presets for this case.
+
+- **Animations:** Cameras designed specifically for use in animations. The camera will strictly follow the modelpart's position and rotation when used in animations. Animated camera modelparts work best when parented to the world. Use the `WORLD` preset here.
+
+> [!WARNING]  
+> Before using FOXCamera, please be aware of potential issues
+>
+> - FOXCamera uses events.pre_render, which exists in Goofy Plugin and added to Figura in 0.1.6. However, if you don't have pre_render, there is a built-in compatibility mode which is toggled on automatically. The only notable issue with this is the camera will be a frame delayed.
+> - Using the paper doll causes stuttering, specifically with unlocking the rotation and position. This is normally only an issue with the PRO and WORLD presets.
+> - Using an entity culling mod may cause your camera to lock up if your player ever gets culled by it.
+> - There is a very rare issue that can happen when unlocking camera rotations, which cause your camera to spin uncontrollably. If you do experience this issue, PLEASE report it.
+
+> [!CAUTION]
+> **Using "unfair" presets can be detected by servers with anti-cheat and could get you banned.** You could use [Katt Dynamic Crosshair](https://github.com/KitCat962/Figura-DynamicCrosshair), another Figura library, to move the crosshair instead in these situations.
+
+# List of Features
+
+- Fully animatable camera pivots that track position and rotation
+- Fully working camera collisions and option to disable camera collisions
+- Setting the camera distance to zoom in and out in third person
+- Support for creating multiple cameras and applying them later
+- Built-in camera presets for player or animatable cameras
+- Player-specific QoL fixes when the camera parent type is set to PLAYER such as:
+  - Vanilla-like camera lerping
+  - Disabling the camera collisions in third person when in spectator
+  - Crouching, swimming, and gliding shifting the camera properly
+- First Person model support, hiding a modelpart or group in first person
+- Hiding the hand when the camera parent type is set to WORLD
+- Eye pivot offsetting, with support for Chloe piano and drums
+- Eye pivot rotating which lets you break blocks and punch entities in front of the camera modelpart
+
 # Setup
 
-It is HIGHLY recommended that you install Sumneko's Lua Language Server and GS Figura Docs
-
-Lua Language Server VSCode Extension: https://marketplace.visualstudio.com/items/?itemName=sumneko.lua
-
-GS Docs: https://discord.com/channels/1129805506354085959/1144132395906388038
+It is HIGHLY recommended that you install [Sumneko's Lua Language Server](https://marketplace.visualstudio.com/items/?itemName=sumneko.lua) and [GS Figura Docs](https://discord.com/channels/1129805506354085959/1144132395906388038) to get inline hints and auto-complete
 
 ## Step 1. Create a camera modelpart
 
@@ -14,18 +47,9 @@ Create a modelpart inside your avatar's head or body at eye level. It is general
 
 ## Step 2. Create a new camera with your modelpart
 
-There are three methods of doing this; generating from a preset, generating by giving configs, or putting your configs in a table.
+There are three methods of doing this: using a preset, defining your own configs as arguments in a function, or storing the configs in a table.
 
-> [!NOTE]  
-> You can change the camera's configs at any point by modifying the camera's variables. This works regardless of what method is used.
->
-> You do not have to apply the camera again to make changes to configs. If you modify the currently active camera, configs are applied automatically
->
-> ```lua
-> myCamera.doEyeOffset = true
-> myCamera.distance = 8
-> myCamera.doCollisions = false
-> ```
+You can always change configs later by setting the camera's fields regardless of the method used.
 
 ### From a preset
 
