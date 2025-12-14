@@ -115,3 +115,123 @@ local filter = filters.newFilter()
 
 <img width="418" height="420" alt="image" src="https://github.com/user-attachments/assets/506d7c80-c58a-44f5-ab20-44322b9cacf7" />
 <img width="417" height="419" alt="image" src="https://github.com/user-attachments/assets/c4f0437e-3ef7-43ac-9057-19c483186fe5" />
+
+## Saturation
+
+Desc
+
+```lua
+
+```
+
+Images
+
+## Contrast
+
+Desc
+
+```lua
+
+```
+
+Images
+
+## Temperature
+
+Desc
+
+```lua
+
+```
+
+Images
+
+## Opacity
+
+Desc
+
+```lua
+
+```
+
+Images
+
+## Hue rotation
+
+Desc
+
+```lua
+
+```
+
+Images
+
+## Invert
+
+Desc
+
+```lua
+
+```
+
+Images
+
+## Grayscale
+
+Desc
+
+```lua
+
+```
+
+Images
+
+## Sepia
+
+Desc
+
+```lua
+
+```
+
+Images
+
+## Protanopia
+
+Desc
+
+```lua
+
+```
+
+Images
+
+## Deuteranopia
+
+Desc
+
+```lua
+
+```
+
+Images
+
+## Tritanopia
+
+Desc
+
+```lua
+
+```
+
+Images
+
+## Gradient
+
+Desc
+
+```lua
+
+```
+
+Images
