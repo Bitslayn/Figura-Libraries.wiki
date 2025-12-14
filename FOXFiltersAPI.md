@@ -148,6 +148,20 @@ local filter = filters.newFilter()
 
 ## Saturation
 
+**Parameters:**
+
+$\color{#FF0000}{*}$ required
+
+| Name                       | Type   | Description       |
+| -------------------------- | ------ | ----------------- |
+| value $\color{#FF0000}{*}$ | number | A positive number |
+
+**Returns:**
+
+| Type      | Description               |
+| --------- | ------------------------- |
+| FOXFilter | Returns self for chaining |
+
 Desc
 
 ```lua
@@ -157,6 +171,20 @@ Desc
 Images
 
 ## Contrast
+
+**Parameters:**
+
+$\color{#FF0000}{*}$ required
+
+| Name                       | Type   | Description       |
+| -------------------------- | ------ | ----------------- |
+| value $\color{#FF0000}{*}$ | number | A positive number |
+
+**Returns:**
+
+| Type      | Description               |
+| --------- | ------------------------- |
+| FOXFilter | Returns self for chaining |
 
 Desc
 
@@ -168,6 +196,20 @@ Images
 
 ## Temperature
 
+**Parameters:**
+
+$\color{#FF0000}{*}$ required
+
+| Name                       | Type   | Description |
+| -------------------------- | ------ | ----------- |
+| value $\color{#FF0000}{*}$ | number | Any number  |
+
+**Returns:**
+
+| Type      | Description               |
+| --------- | ------------------------- |
+| FOXFilter | Returns self for chaining |
+
 Desc
 
 ```lua
@@ -177,6 +219,20 @@ Desc
 Images
 
 ## Opacity
+
+**Parameters:**
+
+$\color{#FF0000}{*}$ required
+
+| Name                       | Type   | Description              |
+| -------------------------- | ------ | ------------------------ |
+| value $\color{#FF0000}{*}$ | number | A number between 0 and 1 |
+
+**Returns:**
+
+| Type      | Description               |
+| --------- | ------------------------- |
+| FOXFilter | Returns self for chaining |
 
 Desc
 
@@ -188,6 +244,20 @@ Images
 
 ## Hue rotation
 
+**Parameters:**
+
+$\color{#FF0000}{*}$ required
+
+| Name                         | Type   | Description      |
+| ---------------------------- | ------ | ---------------- |
+| degrees $\color{#FF0000}{*}$ | number | A rotation value |
+
+**Returns:**
+
+| Type      | Description               |
+| --------- | ------------------------- |
+| FOXFilter | Returns self for chaining |
+
 Desc
 
 ```lua
@@ -197,6 +267,12 @@ Desc
 Images
 
 ## Invert
+
+**Returns:**
+
+| Type      | Description               |
+| --------- | ------------------------- |
+| FOXFilter | Returns self for chaining |
 
 Desc
 
@@ -208,6 +284,12 @@ Images
 
 ## Grayscale
 
+**Returns:**
+
+| Type      | Description               |
+| --------- | ------------------------- |
+| FOXFilter | Returns self for chaining |
+
 Desc
 
 ```lua
@@ -217,6 +299,20 @@ Desc
 Images
 
 ## Sepia
+
+**Parameters:**
+
+$\color{#FF0000}{*}$ required
+
+| Name                       | Type    | Description              |
+| -------------------------- | ------- | ------------------------ |
+| scale $\color{#FF0000}{*}$ | Vector3 | A number between 0 and 1 |
+
+**Returns:**
+
+| Type      | Description               |
+| --------- | ------------------------- |
+| FOXFilter | Returns self for chaining |
 
 Desc
 
@@ -228,6 +324,20 @@ Images
 
 ## Protanopia
 
+**Parameters:**
+
+$\color{#FF0000}{*}$ required
+
+| Name                       | Type    | Description              |
+| -------------------------- | ------- | ------------------------ |
+| scale $\color{#FF0000}{*}$ | Vector3 | A number between 0 and 1 |
+
+**Returns:**
+
+| Type      | Description               |
+| --------- | ------------------------- |
+| FOXFilter | Returns self for chaining |
+
 Desc
 
 ```lua
@@ -237,6 +347,20 @@ Desc
 Images
 
 ## Deuteranopia
+
+**Parameters:**
+
+$\color{#FF0000}{*}$ required
+
+| Name                       | Type    | Description              |
+| -------------------------- | ------- | ------------------------ |
+| scale $\color{#FF0000}{*}$ | Vector3 | A number between 0 and 1 |
+
+**Returns:**
+
+| Type      | Description               |
+| --------- | ------------------------- |
+| FOXFilter | Returns self for chaining |
 
 Desc
 
@@ -248,6 +372,20 @@ Images
 
 ## Tritanopia
 
+**Parameters:**
+
+$\color{#FF0000}{*}$ required
+
+| Name                       | Type    | Description              |
+| -------------------------- | ------- | ------------------------ |
+| scale $\color{#FF0000}{*}$ | Vector3 | A number between 0 and 1 |
+
+**Returns:**
+
+| Type      | Description               |
+| --------- | ------------------------- |
+| FOXFilter | Returns self for chaining |
+
 Desc
 
 ```lua
@@ -257,6 +395,22 @@ Desc
 Images
 
 ## Gradient
+
+**Parameters:**
+
+$\color{#FF0000}{*}$ required
+
+| Name                        | Type    | Description         |
+| --------------------------- | ------- | ------------------- |
+| colorA $\color{#FF0000}{*}$ | Vector3 | An RGB color vector |
+| colorB $\color{#FF0000}{*}$ | Vector3 | An RGB color vector |
+| color                       | Vector3 | An RGB color vector |
+
+**Returns:**
+
+| Type      | Description               |
+| --------- | ------------------------- |
+| FOXFilter | Returns self for chaining |
 
 Desc
 
