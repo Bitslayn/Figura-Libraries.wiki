@@ -90,7 +90,9 @@ https://github.com/user-attachments/assets/f6c7ecde-be0d-4437-90f4-3ba90df626b0
 
 # Modifiers
 
-There are several color modifiers which can be applied.
+There are several color modifiers which can be applied. This is an unfiltered avatar preview for reference.
+
+<img width="418" height="417" alt="image" src="https://github.com/user-attachments/assets/ce829918-d278-469a-b65e-7a4a00b0d3e0" />
 
 ## Tint
 
