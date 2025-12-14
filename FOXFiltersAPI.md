@@ -85,3 +85,33 @@ end
 ```
 
 https://github.com/user-attachments/assets/f6c7ecde-be0d-4437-90f4-3ba90df626b0
+
+-----
+
+# Modifiers
+
+There are several color modifiers which can be applied.
+
+## Tint
+
+This modifier applies a tint to your texture. More specifically, this scales each color channel's intensity. Takes an RGB color vector. It is recommended to combine this with `:grayscale()` or `:saturation(0)` to get a solid color tint.
+
+```lua
+local filter = filters.newFilter()
+	:tint(vectors.hexToRGB("#ff0000"))
+```
+
+<img width="420" height="419" alt="image" src="https://github.com/user-attachments/assets/261503eb-3dc7-494b-b3f1-61b9ecd4c448" />
+<img width="418" height="419" alt="image" src="https://github.com/user-attachments/assets/259bac8f-01dd-4701-b7e4-c641557510e3" />
+
+## Brightness
+
+This modifier changes how bright the texture is. Takes a scale greater or equal to 0, with 1 being the default brightness and a higher number making the texture brighter.
+
+```lua
+local filter = filters.newFilter()
+	:brightness(1.2)
+```
+
+<img width="418" height="420" alt="image" src="https://github.com/user-attachments/assets/506d7c80-c58a-44f5-ab20-44322b9cacf7" />
+<img width="417" height="419" alt="image" src="https://github.com/user-attachments/assets/c4f0437e-3ef7-43ac-9057-19c483186fe5" />
