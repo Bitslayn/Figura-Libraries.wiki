@@ -86,7 +86,7 @@ end
 
 https://github.com/user-attachments/assets/f6c7ecde-be0d-4437-90f4-3ba90df626b0
 
------
+---
 
 # Modifiers
 
@@ -94,7 +94,23 @@ There are several color modifiers which can be applied.
 
 ## Tint
 
-This modifier applies a tint to your texture. More specifically, this scales each color channel's intensity. Takes an RGB color vector. It is recommended to combine this with `:grayscale()` or `:saturation(0)` to get a solid color tint.
+**Parameters:**
+
+$\color{#FF0000}{*}$ required
+
+| Name  | Type    | Description         |
+| ----- | ------- | ------------------- |
+| color | Vector3 | An RGB color vector |
+
+**Returns:**
+
+| Type      | Description               |
+| --------- | ------------------------- |
+| FOXFilter | Returns self for chaining |
+
+This modifier applies a tint to your texture. More specifically, this scales each color channel's intensity. Takes an RGB color vector.
+
+It is recommended to combine this with `:grayscale()` or `:saturation(0)` to get a solid color tint.
 
 ```lua
 local filter = filters.newFilter()
@@ -106,7 +122,21 @@ local filter = filters.newFilter()
 
 ## Brightness
 
-This modifier changes how bright the texture is. Takes a scale greater or equal to 0, with 1 being the default brightness and a higher number making the texture brighter.
+**Parameters:**
+
+$\color{#FF0000}{*}$ required
+
+| Name  | Type   | Description                         |
+| ----- | ------ | ----------------------------------- |
+| scale | number | A number greater than or equal to 0 |
+
+**Returns:**
+
+| Type      | Description               |
+| --------- | ------------------------- |
+| FOXFilter | Returns self for chaining |
+
+This modifier changes how bright the texture is. A lower modifier scale applies a darker color, with a scale of 1 not changing brightness at all. Takes any number greater than or equal to 0.
 
 ```lua
 local filter = filters.newFilter()
