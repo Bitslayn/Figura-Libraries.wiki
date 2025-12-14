@@ -410,7 +410,7 @@ $\color{#FF0000}{*}$ required
 | --------------------------- | ------- | ------------------- |
 | colorA $\color{#FF0000}{*}$ | Vector3 | An RGB color vector |
 | colorB $\color{#FF0000}{*}$ | Vector3 | An RGB color vector |
-| color                       | Vector3 | An RGB color vector |
+| colorC                      | Vector3 | An RGB color vector |
 
 **Returns:**
 
