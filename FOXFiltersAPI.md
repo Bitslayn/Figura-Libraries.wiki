@@ -98,9 +98,9 @@ There are several color modifiers which can be applied.
 
 $\color{#FF0000}{*}$ required
 
-| Name  | Type    | Description         |
-| ----- | ------- | ------------------- |
-| color  $\color{#FF0000}{*}$ | Vector3 | An RGB color vector |
+| Name                       | Type    | Description         |
+| -------------------------- | ------- | ------------------- |
+| color $\color{#FF0000}{*}$ | Vector3 | An RGB color vector |
 
 **Returns:**
 
@@ -126,9 +126,9 @@ local filter = filters.newFilter()
 
 $\color{#FF0000}{*}$ required
 
-| Name  | Type   | Description                         |
-| ----- | ------ | ----------------------------------- |
-| scale  $\color{#FF0000}{*}$ | number | A number greater than or equal to 0 |
+| Name                       | Type   | Description       |
+| -------------------------- | ------ | ----------------- |
+| value $\color{#FF0000}{*}$ | number | A positive number |
 
 **Returns:**
 
