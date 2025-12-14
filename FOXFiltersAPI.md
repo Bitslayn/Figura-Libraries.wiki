@@ -100,7 +100,7 @@ $\color{#FF0000}{*}$ required
 
 | Name  | Type    | Description         |
 | ----- | ------- | ------------------- |
-| color | Vector3 | An RGB color vector |
+| color  $\color{#FF0000}{*}$ | Vector3 | An RGB color vector |
 
 **Returns:**
 
@@ -128,7 +128,7 @@ $\color{#FF0000}{*}$ required
 
 | Name  | Type   | Description                         |
 | ----- | ------ | ----------------------------------- |
-| scale | number | A number greater than or equal to 0 |
+| scale  $\color{#FF0000}{*}$ | number | A number greater than or equal to 0 |
 
 **Returns:**
 
