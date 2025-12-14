@@ -59,16 +59,24 @@ Sometimes, you'll want to be able to have a filter be applied based on an action
 This example applies a dynamic gray filter to the player based on their position relative to the center. A min and max range for these can also be configured to change where lerping between fully desaturated and normal saturation begins and ends.
 
 ```lua
+-- Configure variables
+
 local center = vec(0, 0, 0)
 local min_range = 10
 local max_range = 20
 
 function events.tick()
+	-- Scale is calculated based on the player's distance to the center
+
 	local scale = math.map((player:getPos().x_z - center):length(), 10, 20, 0, 1)
 	scale = math.clamp(scale, 0, 1)
 
+	-- Filter which changes based on scale
+
 	local filter = filters.newFilter()
 		:saturation(scale)
+
+	-- Apply this filter to all textures
 
 	for _, tex in pairs(textures:getTextures()) do
 		tex:restore():applyFilter(0, 0, tex:getDimensions().x, tex:getDimensions().y, filter):update()
