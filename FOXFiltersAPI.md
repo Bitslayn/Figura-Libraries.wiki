@@ -1,0 +1,79 @@
+# Getting started
+
+This section will run you through the process of creating a filter, applying modifiers, and applying filters to textures. Please install VSCode and GSDocs to have in-line annotations and an easier time using this API.
+
+<img width="841" height="374" alt="image" src="https://github.com/user-attachments/assets/955044cc-0efd-4fed-9a49-d23e94ff0210" />
+
+## Creating a filter
+
+Creating filters is simple. All you have to do is require the script then call `.newFilter()`. This creates an empty filter which you can then apply modifiers to.
+
+```lua
+-- Require the script
+
+local filters = require("Filters")
+
+-- Create a filter
+
+local myFilter = filters.newFilter()
+```
+
+## Applying modifiers
+
+Filters can be given several modifiers which will be explained in-depth further in the wiki. These modifiers return self to allow for chaining, and apply in order. You can also apply the same modifier multiple times in a single filter.
+
+This example makes a filter which is grayscale with deeper blacks and whites.
+
+```lua
+-- The same filter created earlier
+
+local myFilter = filters.newFilter()
+	:saturation(0)
+	:contrast(2)
+```
+
+## Applying filters to textures
+
+Once you have set the modifiers, you can apply your filter to any texture by calling `:applyFilter()`. When applying your filter, you can specify the area or UV inside the texture to apply that filter to.
+
+> [!IMPORTANT]
+> It is recommended to call `:update()` after applying a filter.
+
+```lua
+-- Store the texture to apply a filter to
+
+local tex = textures.example
+
+-- Apply a filter to the stored texture "tex", applying to the whole texture area
+
+tex:applyFilter(0, 0, tex:getDimensions().x, tex:getDimensions().y, myFilter):update()
+```
+
+## Applying filters in a loop
+
+Sometimes, you'll want to be able to have a filter be applied based on an action happening in-game.
+
+> [!CAUTION]
+> Multiple filters can be applied to a single texture in sequence. This is not ideal behavior for looping, and as such, `:restore()` is called before applying the filter.
+
+This example applies a dynamic gray filter to the player based on their position relative to the center. A min and max range for these can also be configured to change where lerping between fully desaturated and normal saturation begins and ends.
+
+```lua
+local center = vec(0, 0, 0)
+local min_range = 10
+local max_range = 20
+
+function events.tick()
+	local scale = math.map((player:getPos().x_z - center):length(), 10, 20, 0, 1)
+	scale = math.clamp(scale, 0, 1)
+
+	local filter = filters.newFilter()
+		:saturation(scale)
+
+	for _, tex in pairs(textures:getTextures()) do
+		tex:restore():applyFilter(0, 0, tex:getDimensions().x, tex:getDimensions().y, filter):update()
+	end
+end
+```
+
+https://github.com/user-attachments/assets/f6c7ecde-be0d-4437-90f4-3ba90df626b0
