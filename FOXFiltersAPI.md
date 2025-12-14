@@ -326,7 +326,7 @@ Desc
 
 ```
 
-Images
+<img width="421" height="420" alt="image" src="https://github.com/user-attachments/assets/cfe1a5b4-8322-417b-a6c4-a6a09bfc6c5c" />
 
 ## Protanopia
 
@@ -350,7 +350,7 @@ Desc
 
 ```
 
-Images
+<img width="419" height="417" alt="image" src="https://github.com/user-attachments/assets/98e92670-3974-4a2b-aa52-cdceb91319a8" />
 
 ## Deuteranopia
 
@@ -374,7 +374,7 @@ Desc
 
 ```
 
-Images
+<img width="417" height="420" alt="image" src="https://github.com/user-attachments/assets/36e6114e-c7e7-418a-8b6e-03f9705f7538" />
 
 ## Tritanopia
 
@@ -398,7 +398,7 @@ Desc
 
 ```
 
-Images
+<img width="419" height="420" alt="image" src="https://github.com/user-attachments/assets/ab8a163f-3f5a-4dfb-8d18-810c38fce6bd" />
 
 ## Gradient
 
@@ -424,4 +424,5 @@ Desc
 
 ```
 
-Images
+<img width="418" height="421" alt="image" src="https://github.com/user-attachments/assets/175a67bf-9caa-4b61-8e71-9b25e2edb3b7" />
+<img width="422" height="421" alt="image" src="https://github.com/user-attachments/assets/071fab06-3f01-4bbe-9312-f0cf84d98b36" />
