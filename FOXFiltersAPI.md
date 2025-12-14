@@ -168,7 +168,8 @@ Desc
 
 ```
 
-Images
+<img width="418" height="417" alt="image" src="https://github.com/user-attachments/assets/1e7c35a9-049b-407a-85a9-360c270b65a9" />
+<img width="419" height="419" alt="image" src="https://github.com/user-attachments/assets/b424a720-244d-4371-b0f9-e13902856736" />
 
 ## Contrast
 
@@ -192,7 +193,8 @@ Desc
 
 ```
 
-Images
+<img width="421" height="419" alt="image" src="https://github.com/user-attachments/assets/d3c27123-6c14-45eb-ad09-54668c516c29" />
+<img width="421" height="420" alt="image" src="https://github.com/user-attachments/assets/c21881d0-7d48-46bd-abbf-335b99e41197" />
 
 ## Temperature
 
@@ -216,7 +218,8 @@ Desc
 
 ```
 
-Images
+<img width="420" height="419" alt="image" src="https://github.com/user-attachments/assets/42523cf6-2065-46d7-846b-7075809005b2" />
+<img width="418" height="418" alt="image" src="https://github.com/user-attachments/assets/bfac8bc2-cde3-44ac-89ab-b2d44e0b616b" />
 
 ## Opacity
 
@@ -240,7 +243,7 @@ Desc
 
 ```
 
-Images
+<img width="419" height="420" alt="image" src="https://github.com/user-attachments/assets/42b9314c-dd8b-4f6e-a378-92f8e47b6d20" />
 
 ## Hue rotation
 
@@ -264,7 +267,8 @@ Desc
 
 ```
 
-Images
+<img width="420" height="421" alt="image" src="https://github.com/user-attachments/assets/d986fa70-11e8-4eea-aac2-bff7d60bc6d5" />
+<img width="420" height="421" alt="image" src="https://github.com/user-attachments/assets/aa6ed9dc-edf2-4280-a9ad-06985aa3c96b" />
 
 ## Invert
 
@@ -280,7 +284,7 @@ Desc
 
 ```
 
-Images
+<img width="419" height="420" alt="image" src="https://github.com/user-attachments/assets/2fddc565-8dc3-442d-b820-e7ad2336398c" />
 
 ## Grayscale
 
@@ -296,7 +300,7 @@ Desc
 
 ```
 
-Images
+<img width="419" height="419" alt="image" src="https://github.com/user-attachments/assets/633b4a7b-ba4a-4c75-ab5b-75d528b817b0" />
 
 ## Sepia
 
