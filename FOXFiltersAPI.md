@@ -34,7 +34,7 @@ local myFilter = filters.newFilter()
 
 ## Applying filters to textures
 
-Once you have set the modifiers, you can apply your filter to any texture by calling `:applyFilter()`. When applying your filter, you can specify the area or UV inside the texture to apply that filter to.
+Once you have set the modifiers, you can apply your filter to any texture by calling `:applyFilter()`. When applying your filter, you can specify the area or UV inside the texture to apply that filter to. A single texture can have multiple filters applied, and multiple textures can use the same filter.
 
 > [!IMPORTANT]
 > It is recommended to call `:update()` after applying a filter.
