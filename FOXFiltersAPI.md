@@ -6,11 +6,11 @@ Download: https://github.com/Bitslayn/FOX-s-Figura-APIs/blob/main/Utilities/Filt
 
 ## Contributors
 
-https://github.com/auriafoxgirl - Wrote gradient modifier matrices
+[@auriafoxgirl](https://github.com/auriafoxgirl) - Wrote gradient modifier matrices
 
-<!-- https://github.com/GN68 - Wrote gamma modifier -->
+<!-- [@GN68](https://github.com/GN68) - Wrote gamma modifier -->
 
-https://github.com/Captain8771 - Wrote hue rotation modifier and some filter examples
+[Captain8771](https://github.com/Captain8771) - Wrote hue rotation modifier and some filter examples
 
 # Getting started
 
