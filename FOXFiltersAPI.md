@@ -164,7 +164,7 @@ $\color{#FF0000}{*}$ required
 | --------- | ------------------------- |
 | FOXFilter | Returns self for chaining |
 
-This modifier adjusts the saturation of this texture. A value less than 1 desaturates the texture making it gray. A value of 1 doesn't change saturation at all. Higher values oversaturate the texture.
+This modifier changes the saturation of the texture. A value less than 1 desaturates the texture making it gray. A value of 1 doesn't change saturation at all. Higher values oversaturate the texture.
 
 ```lua
 local filter = filters.newFilter()
@@ -190,7 +190,7 @@ $\color{#FF0000}{*}$ required
 | --------- | ------------------------- |
 | FOXFilter | Returns self for chaining |
 
-Desc
+This modifier changes the contrast of the texture. A value less than 1 makes the texture more gray and muted. A value of 1 doesn't change the contrast at all. Higher values increase the contrast.
 
 ```lua
 local filter = filters.newFilter()
@@ -216,7 +216,7 @@ $\color{#FF0000}{*}$ required
 | --------- | ------------------------- |
 | FOXFilter | Returns self for chaining |
 
-Desc
+This modifier sets the color temperature of the texture. A positive value makes the texture warmer. A negative value makes the texture cooler.
 
 ```lua
 local filter = filters.newFilter()
@@ -242,7 +242,7 @@ $\color{#FF0000}{*}$ required
 | --------- | ------------------------- |
 | FOXFilter | Returns self for chaining |
 
-Desc
+This modifier sets the texture's transparency. A value of 1 is fully opaque or unchanged. A lower value will make the texture more transparent.
 
 ```lua
 local filter = filters.newFilter()
@@ -267,7 +267,7 @@ $\color{#FF0000}{*}$ required
 | --------- | ------------------------- |
 | FOXFilter | Returns self for chaining |
 
-Desc
+This modifier adjusts the hue of each color of the texture. It takes a rotation from 0 to 360, where at 180, all hues become inverted.
 
 ```lua
 local filter = filters.newFilter()
@@ -285,7 +285,7 @@ local filter = filters.newFilter()
 | --------- | ------------------------- |
 | FOXFilter | Returns self for chaining |
 
-Desc
+This modifier inverts the texture.
 
 ```lua
 local filter = filters.newFilter()
@@ -302,7 +302,7 @@ local filter = filters.newFilter()
 | --------- | ------------------------- |
 | FOXFilter | Returns self for chaining |
 
-Desc
+This modifier makes the texture grayscale. This is the same as setting the saturation to 0.
 
 ```lua
 local filter = filters.newFilter()
@@ -317,9 +317,9 @@ local filter = filters.newFilter()
 
 $\color{#FF0000}{*}$ required
 
-| Name                       | Type    | Description              |
-| -------------------------- | ------- | ------------------------ |
-| scale $\color{#FF0000}{*}$ | Vector3 | A number between 0 and 1 |
+| Name                       | Type    | Description       |
+| -------------------------- | ------- | ----------------- |
+| scale $\color{#FF0000}{*}$ | Vector3 | A positive number |
 
 **Returns:**
 
@@ -327,7 +327,7 @@ $\color{#FF0000}{*}$ required
 | --------- | ------------------------- |
 | FOXFilter | Returns self for chaining |
 
-Desc
+This modifier applies a reddish brown tint to the texture. A scale of 0 doesn't apply this modifier at all. Higher scales increase this modifier's intensity.
 
 ```lua
 local filter = filters.newFilter()
@@ -342,9 +342,9 @@ local filter = filters.newFilter()
 
 $\color{#FF0000}{*}$ required
 
-| Name                       | Type    | Description              |
-| -------------------------- | ------- | ------------------------ |
-| scale $\color{#FF0000}{*}$ | Vector3 | A number between 0 and 1 |
+| Name                       | Type    | Description       |
+| -------------------------- | ------- | ----------------- |
+| scale $\color{#FF0000}{*}$ | Vector3 | A positive number |
 
 **Returns:**
 
@@ -352,7 +352,7 @@ $\color{#FF0000}{*}$ required
 | --------- | ------------------------- |
 | FOXFilter | Returns self for chaining |
 
-Desc
+This modifier applies a red-green color blindness filter to the texture. A scale of 0 doesn't apply this modifier at all. Higher scales increase this modifier's intensity.
 
 ```lua
 local filter = filters.newFilter()
@@ -367,9 +367,9 @@ local filter = filters.newFilter()
 
 $\color{#FF0000}{*}$ required
 
-| Name                       | Type    | Description              |
-| -------------------------- | ------- | ------------------------ |
-| scale $\color{#FF0000}{*}$ | Vector3 | A number between 0 and 1 |
+| Name                       | Type    | Description       |
+| -------------------------- | ------- | ----------------- |
+| scale $\color{#FF0000}{*}$ | Vector3 | A positive number |
 
 **Returns:**
 
@@ -377,7 +377,7 @@ $\color{#FF0000}{*}$ required
 | --------- | ------------------------- |
 | FOXFilter | Returns self for chaining |
 
-Desc
+This modifier applies a red-green color blindness filter to the texture. A scale of 0 doesn't apply this modifier at all. Higher scales increase this modifier's intensity.
 
 ```lua
 local filter = filters.newFilter()
@@ -392,9 +392,9 @@ local filter = filters.newFilter()
 
 $\color{#FF0000}{*}$ required
 
-| Name                       | Type    | Description              |
-| -------------------------- | ------- | ------------------------ |
-| scale $\color{#FF0000}{*}$ | Vector3 | A number between 0 and 1 |
+| Name                       | Type    | Description       |
+| -------------------------- | ------- | ----------------- |
+| scale $\color{#FF0000}{*}$ | Vector3 | A positive number |
 
 **Returns:**
 
@@ -402,7 +402,7 @@ $\color{#FF0000}{*}$ required
 | --------- | ------------------------- |
 | FOXFilter | Returns self for chaining |
 
-Desc
+This modifier applies a blue-yellow color blindness filter to the texture. A scale of 0 doesn't apply this modifier at all. Higher scales increase this modifier's intensity.
 
 ```lua
 local filter = filters.newFilter()
@@ -429,7 +429,7 @@ $\color{#FF0000}{*}$ required
 | --------- | ------------------------- |
 | FOXFilter | Returns self for chaining |
 
-Desc
+This modifier applies a gradient to a grayscale texture. The given colors are applied in order from black to white, where the first given color applies to darker colors and the other colors apply to lighter colors. This can be used like a palette swap.
 
 ```lua
 local gradient_two_filter = filters.newFilter()
