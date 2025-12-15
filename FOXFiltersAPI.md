@@ -138,7 +138,7 @@ $\color{#FF0000}{*}$ required
 | --------- | ------------------------- |
 | FOXFilter | Returns self for chaining |
 
-This modifier changes how bright the texture is. A lower modifier scale applies a darker color, with a scale of 1 not changing brightness at all. Takes any number greater than or equal to 0.
+This modifier changes how bright the texture is. A lower value applies a darker color, with a value of 1 not changing brightness at all. Takes any number greater than or equal to 0.
 
 ```lua
 local filter = filters.newFilter()
@@ -164,10 +164,11 @@ $\color{#FF0000}{*}$ required
 | --------- | ------------------------- |
 | FOXFilter | Returns self for chaining |
 
-Desc
+This modifier adjusts the saturation of this texture. A value less than 1 desaturates the texture making it gray. A value of 1 doesn't change saturation at all. Higher values oversaturate the texture.
 
 ```lua
-
+local filter = filters.newFilter()
+	:saturation(1.2)
 ```
 
 <img width="418" height="417" alt="image" src="https://github.com/user-attachments/assets/1e7c35a9-049b-407a-85a9-360c270b65a9" />
@@ -192,7 +193,8 @@ $\color{#FF0000}{*}$ required
 Desc
 
 ```lua
-
+local filter = filters.newFilter()
+	:contrast(1.2)
 ```
 
 <img width="421" height="419" alt="image" src="https://github.com/user-attachments/assets/d3c27123-6c14-45eb-ad09-54668c516c29" />
@@ -217,7 +219,8 @@ $\color{#FF0000}{*}$ required
 Desc
 
 ```lua
-
+local filter = filters.newFilter()
+	:temperature(1)
 ```
 
 <img width="420" height="419" alt="image" src="https://github.com/user-attachments/assets/42523cf6-2065-46d7-846b-7075809005b2" />
@@ -242,7 +245,8 @@ $\color{#FF0000}{*}$ required
 Desc
 
 ```lua
-
+local filter = filters.newFilter()
+	:opacity(0.5)
 ```
 
 <img width="419" height="420" alt="image" src="https://github.com/user-attachments/assets/42b9314c-dd8b-4f6e-a378-92f8e47b6d20" />
@@ -266,7 +270,8 @@ $\color{#FF0000}{*}$ required
 Desc
 
 ```lua
-
+local filter = filters.newFilter()
+	:hue(112.5)
 ```
 
 <img width="420" height="421" alt="image" src="https://github.com/user-attachments/assets/d986fa70-11e8-4eea-aac2-bff7d60bc6d5" />
@@ -283,7 +288,8 @@ Desc
 Desc
 
 ```lua
-
+local filter = filters.newFilter()
+	:invert()
 ```
 
 <img width="419" height="420" alt="image" src="https://github.com/user-attachments/assets/2fddc565-8dc3-442d-b820-e7ad2336398c" />
@@ -299,7 +305,8 @@ Desc
 Desc
 
 ```lua
-
+local filter = filters.newFilter()
+	:grayscale()
 ```
 
 <img width="419" height="419" alt="image" src="https://github.com/user-attachments/assets/633b4a7b-ba4a-4c75-ab5b-75d528b817b0" />
@@ -323,7 +330,8 @@ $\color{#FF0000}{*}$ required
 Desc
 
 ```lua
-
+local filter = filters.newFilter()
+	:sepia(1)
 ```
 
 <img width="421" height="420" alt="image" src="https://github.com/user-attachments/assets/cfe1a5b4-8322-417b-a6c4-a6a09bfc6c5c" />
@@ -347,7 +355,8 @@ $\color{#FF0000}{*}$ required
 Desc
 
 ```lua
-
+local filter = filters.newFilter()
+	:protanopia(1)
 ```
 
 <img width="419" height="417" alt="image" src="https://github.com/user-attachments/assets/98e92670-3974-4a2b-aa52-cdceb91319a8" />
@@ -371,7 +380,8 @@ $\color{#FF0000}{*}$ required
 Desc
 
 ```lua
-
+local filter = filters.newFilter()
+	:deuteranopia(1)
 ```
 
 <img width="417" height="420" alt="image" src="https://github.com/user-attachments/assets/36e6114e-c7e7-418a-8b6e-03f9705f7538" />
@@ -395,7 +405,8 @@ $\color{#FF0000}{*}$ required
 Desc
 
 ```lua
-
+local filter = filters.newFilter()
+	:tritanopia(1)
 ```
 
 <img width="419" height="420" alt="image" src="https://github.com/user-attachments/assets/ab8a163f-3f5a-4dfb-8d18-810c38fce6bd" />
@@ -406,11 +417,11 @@ Desc
 
 $\color{#FF0000}{*}$ required
 
-| Name                        | Type    | Description         |
-| --------------------------- | ------- | ------------------- |
-| colorA $\color{#FF0000}{*}$ | Vector3 | An RGB color vector |
-| colorB $\color{#FF0000}{*}$ | Vector3 | An RGB color vector |
-| colorC                      | Vector3 | An RGB color vector |
+| Name                        | Type    | Description                                |
+| --------------------------- | ------- | ------------------------------------------ |
+| colorA $\color{#FF0000}{*}$ | Vector3 | An RGB color applied to the darkest tones  |
+| colorB $\color{#FF0000}{*}$ | Vector3 | An RGB color applied to midtones           |
+| colorC                      | Vector3 | An RGB color applied to the lightest tones |
 
 **Returns:**
 
@@ -421,7 +432,18 @@ $\color{#FF0000}{*}$ required
 Desc
 
 ```lua
+local gradient_two_filter = filters.newFilter()
+	:gradient(
+		vectors.hexToRGB("#ff0000"), -- Red
+		vectors.hexToRGB("#ff8000") -- Orange
+	)
 
+local gradient_three_filter = filters.newFilter()
+	:gradient(
+		vectors.hexToRGB("#ff0000"), -- Red
+		vectors.hexToRGB("#ff8000"), -- Orange
+		vectors.hexToRGB("#00ff00") -- Green
+	)
 ```
 
 <img width="418" height="421" alt="image" src="https://github.com/user-attachments/assets/175a67bf-9caa-4b61-8e71-9b25e2edb3b7" />
