@@ -417,11 +417,12 @@ local filter = filters.newFilter()
 
 $\color{#FF0000}{*}$ required
 
-| Name                        | Type    | Description                                |
-| --------------------------- | ------- | ------------------------------------------ |
-| colorA $\color{#FF0000}{*}$ | Vector3 | An RGB color applied to the darkest tones  |
-| colorB $\color{#FF0000}{*}$ | Vector3 | An RGB color applied to midtones           |
-| colorC                      | Vector3 | An RGB color applied to the lightest tones |
+| Name                    | Type    | Description                                |
+| ----------------------- | ------- | ------------------------------------------ |
+| c1 $\color{#FF0000}{*}$ | Vector3 | An RGB color applied to the darkest tones  |
+| c2 $\color{#FF0000}{*}$ | Vector3 | An RGB color applied to midtones           |
+| c3                      | Vector3 | An RGB color applied to ligter tones       |
+| c4                      | Vector3 | An RGB color applied to the lightest tones |
 
 **Returns:**
 
@@ -435,14 +436,22 @@ This modifier applies a gradient to a grayscale texture. The given colors are ap
 local gradient_two_filter = filters.newFilter()
 	:gradient(
 		vectors.hexToRGB("#ff0000"), -- Red
-		vectors.hexToRGB("#ff8000") -- Orange
+		vectors.hexToRGB("#ffff00") -- Yellow
 	)
 
 local gradient_three_filter = filters.newFilter()
 	:gradient(
 		vectors.hexToRGB("#ff0000"), -- Red
-		vectors.hexToRGB("#ff8000"), -- Orange
+		vectors.hexToRGB("#ffff00"), -- Yellow
 		vectors.hexToRGB("#00ff00") -- Green
+	)
+
+local gradient_four_filter = filters.newFilter()
+	:gradient(
+		vectors.hexToRGB("#ff0000"), -- Red
+		vectors.hexToRGB("#ffff00"), -- Yellow
+		vectors.hexToRGB("#00ff00"), -- Green
+		vectors.hexToRGB("#0000ff") -- Blue
 	)
 ```
 
