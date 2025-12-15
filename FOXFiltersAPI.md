@@ -526,3 +526,27 @@ for _, tex in pairs(textures:getTextures()) do
 	tex:applyFilter(0, 0, tex:getDimensions().x, tex:getDimensions().y, filter):update()
 end
 ```
+
+## Rainbow
+
+<img width="418" height="420" alt="image" src="https://github.com/user-attachments/assets/1a47e89b-d93f-4e94-974c-6630dc22b236" />
+
+```lua
+-- Require the script
+
+local filters = require("Filters")
+
+-- Create rainbow filter and apply modifier
+
+local filter = filters.newFilter()
+	:applyFunction(function(col, x, y)
+		local h, s, v = vectors.rgbToHSV(col.xyz):unpack()
+		return vectors.hsvToRGB((h * 90 + x + y / 2) / 90, s, v):augmented(col.w)
+	end)
+
+-- Apply filter to all textures
+
+for _, tex in pairs(textures:getTextures()) do
+	tex:applyFilter(0, 0, tex:getDimensions().x, tex:getDimensions().y, filter):update()
+end
+```
