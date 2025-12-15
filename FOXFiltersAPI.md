@@ -448,3 +448,35 @@ local gradient_three_filter = filters.newFilter()
 
 <img width="418" height="421" alt="image" src="https://github.com/user-attachments/assets/175a67bf-9caa-4b61-8e71-9b25e2edb3b7" />
 <img width="422" height="421" alt="image" src="https://github.com/user-attachments/assets/071fab06-3f01-4bbe-9312-f0cf84d98b36" />
+
+---
+
+# Examples
+
+Here are some cool filters which have been created to show off this API.
+
+## Gameboy
+
+Applies a gameboy filter to all your textures.
+
+```lua
+-- Require the script
+
+local filters = require("Filters")
+
+-- Create gameboy filter and apply modifiers
+
+local filter = filters.newFilter()
+	:grayscale()
+	:contrast(10)
+	:gradient(vectors.hexToRGB("#0f380f"), vectors.hexToRGB("#9bbc0f"))
+	:contrast(0.65)
+
+-- Apply filter to all textures
+
+for _, tex in pairs(textures:getTextures()) do
+	tex:applyFilter(0, 0, tex:getDimensions().x, tex:getDimensions().y, filter):update()
+end
+```
+
+<img width="421" height="422" alt="image" src="https://github.com/user-attachments/assets/ed257828-f1b0-4124-b5e3-bde14774ef11" />
