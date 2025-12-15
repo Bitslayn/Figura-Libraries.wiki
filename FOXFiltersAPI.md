@@ -10,7 +10,7 @@ Download: https://github.com/Bitslayn/FOX-s-Figura-APIs/blob/main/Utilities/Filt
 
 <!-- [@GN68](https://github.com/GN68) - Wrote gamma modifier -->
 
-[Captain8771](https://github.com/Captain8771) - Wrote hue rotation modifier and some filter examples
+[@Captain8771](https://github.com/Captain8771) - Wrote hue rotation modifier and some filter examples
 
 # Getting started
 
