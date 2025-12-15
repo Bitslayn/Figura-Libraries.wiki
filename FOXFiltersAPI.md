@@ -449,6 +449,69 @@ local gradient_three_filter = filters.newFilter()
 <img width="418" height="421" alt="image" src="https://github.com/user-attachments/assets/175a67bf-9caa-4b61-8e71-9b25e2edb3b7" />
 <img width="422" height="421" alt="image" src="https://github.com/user-attachments/assets/071fab06-3f01-4bbe-9312-f0cf84d98b36" />
 
+## Matrix
+
+**Parameters:**
+
+$\color{#FF0000}{*}$ required
+
+| Name                     | Type    | Description                                                                  |
+| ------------------------ | ------- | ---------------------------------------------------------------------------- |
+| mat $\color{#FF0000}{*}$ | Matrix4 | Matrix to apply                                                              |
+| merge                    | boolean | Whether this matrix can be multiplied with other matrices. `true` by default |
+
+**Returns:**
+
+| Type      | Description               |
+| --------- | ------------------------- |
+| FOXFilter | Returns self for chaining |
+
+This modifier applies the given matrix to the texture. Matrices in the filter can be multiplied together or merged to save on performance.
+
+```lua
+local filter = filters.newFilter()
+	:applyMatrix(matrices.mat4(
+		vec(1, 0, 0, 0), -- r
+		vec(0, 1, 0, 0), -- g
+		vec(0, 0, 1, 0), -- b
+		vec(0, 0, 0, 1)  -- a
+	))
+```
+
+## Function
+
+**Parameters:**
+
+$\color{#FF0000}{*}$ required
+
+| Name                      | Type     | Description       |
+| ------------------------- | -------- | ----------------- |
+| func $\color{#FF0000}{*}$ | function | Function to apply |
+
+**Returns:**
+
+| Type      | Description               |
+| --------- | ------------------------- |
+| FOXFilter | Returns self for chaining |
+
+This modifier applies the given function to the texture. This function is called in a loop, recieving callback parameters which are this pixel's color, x position, and y position. The return of this function should be the color this pixel should be changed to. If the return of this function is nil or not given, this pixel will not be changed.
+
+> [!CAUTION]
+> This modifier will use a lot of instructions. High permissions is likely required.
+
+```lua
+local filter = filters.newFilter()
+	:applyFunction(function(col, x, y)
+		-- Your code here
+
+		local r, g, b, a = col:unpack()
+
+		-- The new color returned here
+
+		return vec(r, g, b, a)
+	end)
+```
+
 ---
 
 # Examples
