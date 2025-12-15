@@ -1,3 +1,17 @@
+# About FOXFiltersAPI
+
+FOXFiltersAPI is a relatively simple API which adds texture filters to Figura. These filters can be given modifiers such as contrast, saturation, brightness, opacity, etc. in a chainable and intuitive way.
+
+Download: https://github.com/Bitslayn/FOX-s-Figura-APIs/blob/main/Utilities/Filters.lua
+
+## Contributors
+
+@auriafoxgirl - Wrote gradient modifier matrices
+
+<!-- @GN68 - Wrote gamma modifier -->
+
+@Captain8771 - Wrote hue rotation modifier and some filter examples
+
 # Getting started
 
 This section will run you through the process of creating a filter, applying modifiers, and applying filters to textures. Please install VSCode and GSDocs to have in-line annotations and an easier time using this API.
@@ -53,7 +67,7 @@ tex:applyFilter(0, 0, tex:getDimensions().x, tex:getDimensions().y, myFilter):up
 
 Sometimes, you'll want to be able to have a filter be applied based on an action happening in-game.
 
-> [!CAUTION]
+> [!WARNING]
 > Multiple filters can be applied to a single texture in sequence. This is not ideal behavior for looping, and as such, `:restore()` is called before applying the filter.
 
 This example applies a dynamic gray filter to the player based on their position relative to the center. A min and max range for these can also be configured to change where lerping between fully desaturated and normal saturation begins and ends.
@@ -268,6 +282,8 @@ $\color{#FF0000}{*}$ required
 | FOXFilter | Returns self for chaining |
 
 This modifier adjusts the hue of each color of the texture. It takes a rotation from 0 to 360, where at 180, all hues become inverted.
+
+https://lisyarus.github.io/blog/posts/transforming-colors-with-matrices.html
 
 ```lua
 local filter = filters.newFilter()
