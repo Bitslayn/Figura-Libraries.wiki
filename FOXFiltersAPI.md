@@ -457,8 +457,6 @@ Here are some cool filters which have been created to show off this API.
 
 ## Gameboy
 
-Applies a gameboy filter to all your textures.
-
 ```lua
 -- Require the script
 
