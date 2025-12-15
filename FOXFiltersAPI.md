@@ -457,6 +457,8 @@ Here are some cool filters which have been created to show off this API.
 
 ## Gameboy
 
+<img width="421" height="422" alt="image" src="https://github.com/user-attachments/assets/ed257828-f1b0-4124-b5e3-bde14774ef11" />
+
 ```lua
 -- Require the script
 
@@ -477,4 +479,50 @@ for _, tex in pairs(textures:getTextures()) do
 end
 ```
 
-<img width="421" height="422" alt="image" src="https://github.com/user-attachments/assets/ed257828-f1b0-4124-b5e3-bde14774ef11" />
+## Black and White
+
+<img width="418" height="419" alt="image" src="https://github.com/user-attachments/assets/a713ea53-c4cb-471b-ac58-889d7702c9b1" />
+
+```lua
+-- Require the script
+
+local filters = require("Filters")
+
+-- Create black and white filter and apply modifiers
+
+local filter = filters.newFilter()
+	:grayscale()
+	:contrast(20)
+	:contrast(20)
+	:contrast(20)
+	:contrast(20)
+
+-- Apply filter to all textures
+
+for _, tex in pairs(textures:getTextures()) do
+	tex:applyFilter(0, 0, tex:getDimensions().x, tex:getDimensions().y, filter):update()
+end
+```
+
+## Avatar color
+
+<img width="421" height="421" alt="image" src="https://github.com/user-attachments/assets/6b73ad90-73bb-46bc-a6bc-3ad0fe7c846a" />
+
+```lua
+-- Require the script
+
+local filters = require("Filters")
+
+-- Create black and white filter and apply modifiers
+
+local filter = filters.newFilter()
+	:grayscale()
+	:tint(vectors.hexToRGB(avatar:getColor()))
+	:brightness(1.5)
+
+-- Apply filter to all textures
+
+for _, tex in pairs(textures:getTextures()) do
+	tex:applyFilter(0, 0, tex:getDimensions().x, tex:getDimensions().y, filter):update()
+end
+```
