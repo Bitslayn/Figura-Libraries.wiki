@@ -136,6 +136,81 @@ local filter = filters.newFilter()
 <img width="420" height="419" alt="image" src="https://github.com/user-attachments/assets/261503eb-3dc7-494b-b3f1-61b9ecd4c448" />
 <img width="418" height="419" alt="image" src="https://github.com/user-attachments/assets/259bac8f-01dd-4701-b7e4-c641557510e3" />
 
+## Hue rotation
+
+**Parameters:**
+
+$\color{#FF0000}{*}$ required
+
+| Name                     | Type   | Description      |
+| ------------------------ | ------ | ---------------- |
+| deg $\color{#FF0000}{*}$ | number | A rotation value |
+
+**Returns:**
+
+| Type      | Description               |
+| --------- | ------------------------- |
+| FOXFilter | Returns self for chaining |
+
+This modifier adjusts the hue of each color of the texture. It takes a rotation from 0 to 360, where at 180, all hues become inverted.
+
+https://lisyarus.github.io/blog/posts/transforming-colors-with-matrices.html
+
+```lua
+local filter = filters.newFilter()
+	:hue(112.5)
+```
+
+<img width="420" height="421" alt="image" src="https://github.com/user-attachments/assets/d986fa70-11e8-4eea-aac2-bff7d60bc6d5" />
+<img width="420" height="421" alt="image" src="https://github.com/user-attachments/assets/aa6ed9dc-edf2-4280-a9ad-06985aa3c96b" />
+
+## Gradient
+
+**Parameters:**
+
+$\color{#FF0000}{*}$ required
+
+| Name                      | Type    | Description                                |
+| ------------------------- | ------- | ------------------------------------------ |
+| col1 $\color{#FF0000}{*}$ | Vector3 | An RGB color applied to the darkest tones  |
+| col2 $\color{#FF0000}{*}$ | Vector3 | An RGB color applied to midtones           |
+| col3                      | Vector3 | An RGB color applied to ligter tones       |
+| col4                      | Vector3 | An RGB color applied to the lightest tones |
+
+**Returns:**
+
+| Type      | Description               |
+| --------- | ------------------------- |
+| FOXFilter | Returns self for chaining |
+
+This modifier applies a gradient to a grayscale texture. The given colors are applied in order from black to white, where the first given color applies to darker colors and the other colors apply to lighter colors. This can be used like a palette swap.
+
+```lua
+local gradient_two_filter = filters.newFilter()
+	:gradient(
+		vectors.hexToRGB("#ff0000"), -- Red
+		vectors.hexToRGB("#ffff00") -- Yellow
+	)
+
+local gradient_three_filter = filters.newFilter()
+	:gradient(
+		vectors.hexToRGB("#ff0000"), -- Red
+		vectors.hexToRGB("#ffff00"), -- Yellow
+		vectors.hexToRGB("#00ff00") -- Green
+	)
+
+local gradient_four_filter = filters.newFilter()
+	:gradient(
+		vectors.hexToRGB("#ff0000"), -- Red
+		vectors.hexToRGB("#ffff00"), -- Yellow
+		vectors.hexToRGB("#00ff00"), -- Green
+		vectors.hexToRGB("#0000ff") -- Blue
+	)
+```
+
+<img width="418" height="421" alt="image" src="https://github.com/user-attachments/assets/175a67bf-9caa-4b61-8e71-9b25e2edb3b7" />
+<img width="422" height="421" alt="image" src="https://github.com/user-attachments/assets/071fab06-3f01-4bbe-9312-f0cf84d98b36" />
+
 ## Brightness
 
 **Parameters:**
@@ -161,6 +236,35 @@ local filter = filters.newFilter()
 
 <img width="418" height="420" alt="image" src="https://github.com/user-attachments/assets/506d7c80-c58a-44f5-ab20-44322b9cacf7" />
 <img width="417" height="419" alt="image" src="https://github.com/user-attachments/assets/c4f0437e-3ef7-43ac-9057-19c483186fe5" />
+
+## Gamma
+
+**Parameters:**
+
+$\color{#FF0000}{*}$ required
+
+| Name                     | Type   | Description |
+| ------------------------ | ------ | ----------- |
+| val $\color{#FF0000}{*}$ | number | Any number  |
+
+**Returns:**
+
+| Type      | Description               |
+| --------- | ------------------------- |
+| FOXFilter | Returns self for chaining |
+
+This modifier adjusts the gamma the texture. A positive value will increase the gamma making the texture brighter. A negative value will do the opposite. A value of 1 makes no change.
+
+> [!CAUTION]
+> This modifier will use a lot of instructions. High permissions is likely required.
+
+```lua
+local filter = filters.newFilter()
+	:gamma(1.5)
+```
+
+<img width="419" height="420" alt="image" src="https://github.com/user-attachments/assets/5c5ff341-3ff1-4daa-8252-ec5cc18cb794" />
+<img width="418" height="418" alt="image" src="https://github.com/user-attachments/assets/c8d5bb63-b1de-453a-9a7d-0dbe65a64364" />
 
 ## Saturation
 
@@ -264,63 +368,6 @@ local filter = filters.newFilter()
 ```
 
 <img width="419" height="420" alt="image" src="https://github.com/user-attachments/assets/42b9314c-dd8b-4f6e-a378-92f8e47b6d20" />
-
-## Hue rotation
-
-**Parameters:**
-
-$\color{#FF0000}{*}$ required
-
-| Name                     | Type   | Description      |
-| ------------------------ | ------ | ---------------- |
-| deg $\color{#FF0000}{*}$ | number | A rotation value |
-
-**Returns:**
-
-| Type      | Description               |
-| --------- | ------------------------- |
-| FOXFilter | Returns self for chaining |
-
-This modifier adjusts the hue of each color of the texture. It takes a rotation from 0 to 360, where at 180, all hues become inverted.
-
-https://lisyarus.github.io/blog/posts/transforming-colors-with-matrices.html
-
-```lua
-local filter = filters.newFilter()
-	:hue(112.5)
-```
-
-<img width="420" height="421" alt="image" src="https://github.com/user-attachments/assets/d986fa70-11e8-4eea-aac2-bff7d60bc6d5" />
-<img width="420" height="421" alt="image" src="https://github.com/user-attachments/assets/aa6ed9dc-edf2-4280-a9ad-06985aa3c96b" />
-
-## Gamma
-
-**Parameters:**
-
-$\color{#FF0000}{*}$ required
-
-| Name                     | Type   | Description |
-| ------------------------ | ------ | ----------- |
-| val $\color{#FF0000}{*}$ | number | Any number  |
-
-**Returns:**
-
-| Type      | Description               |
-| --------- | ------------------------- |
-| FOXFilter | Returns self for chaining |
-
-This modifier adjusts the gamma the texture. A positive value will increase the gamma making the texture brighter. A negative value will do the opposite. A value of 1 makes no change.
-
-> [!CAUTION]
-> This modifier will use a lot of instructions. High permissions is likely required.
-
-```lua
-local filter = filters.newFilter()
-	:gamma(1.5)
-```
-
-<img width="419" height="420" alt="image" src="https://github.com/user-attachments/assets/5c5ff341-3ff1-4daa-8252-ec5cc18cb794" />
-<img width="418" height="418" alt="image" src="https://github.com/user-attachments/assets/c8d5bb63-b1de-453a-9a7d-0dbe65a64364" />
 
 ## Invert
 
@@ -455,53 +502,6 @@ local filter = filters.newFilter()
 ```
 
 <img width="419" height="420" alt="image" src="https://github.com/user-attachments/assets/ab8a163f-3f5a-4dfb-8d18-810c38fce6bd" />
-
-## Gradient
-
-**Parameters:**
-
-$\color{#FF0000}{*}$ required
-
-| Name                      | Type    | Description                                |
-| ------------------------- | ------- | ------------------------------------------ |
-| col1 $\color{#FF0000}{*}$ | Vector3 | An RGB color applied to the darkest tones  |
-| col2 $\color{#FF0000}{*}$ | Vector3 | An RGB color applied to midtones           |
-| col3                      | Vector3 | An RGB color applied to ligter tones       |
-| col4                      | Vector3 | An RGB color applied to the lightest tones |
-
-**Returns:**
-
-| Type      | Description               |
-| --------- | ------------------------- |
-| FOXFilter | Returns self for chaining |
-
-This modifier applies a gradient to a grayscale texture. The given colors are applied in order from black to white, where the first given color applies to darker colors and the other colors apply to lighter colors. This can be used like a palette swap.
-
-```lua
-local gradient_two_filter = filters.newFilter()
-	:gradient(
-		vectors.hexToRGB("#ff0000"), -- Red
-		vectors.hexToRGB("#ffff00") -- Yellow
-	)
-
-local gradient_three_filter = filters.newFilter()
-	:gradient(
-		vectors.hexToRGB("#ff0000"), -- Red
-		vectors.hexToRGB("#ffff00"), -- Yellow
-		vectors.hexToRGB("#00ff00") -- Green
-	)
-
-local gradient_four_filter = filters.newFilter()
-	:gradient(
-		vectors.hexToRGB("#ff0000"), -- Red
-		vectors.hexToRGB("#ffff00"), -- Yellow
-		vectors.hexToRGB("#00ff00"), -- Green
-		vectors.hexToRGB("#0000ff") -- Blue
-	)
-```
-
-<img width="418" height="421" alt="image" src="https://github.com/user-attachments/assets/175a67bf-9caa-4b61-8e71-9b25e2edb3b7" />
-<img width="422" height="421" alt="image" src="https://github.com/user-attachments/assets/071fab06-3f01-4bbe-9312-f0cf84d98b36" />
 
 ## Matrix
 
