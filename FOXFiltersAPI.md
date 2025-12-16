@@ -532,7 +532,7 @@ local filter = filters.newFilter()
 	))
 ```
 
-## Function
+## Function `:applyFunction(func)`
 
 **Parameters:**
 
