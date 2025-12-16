@@ -183,7 +183,7 @@ $\color{#FF0000}{*}$ required
 | --------- | ------------------------- |
 | FOXFilter | Returns self for chaining |
 
-This modifier applies a gradient to a grayscale texture. The given colors are applied in order from black to white, where the first given color applies to darker colors and the other colors apply to lighter colors. This can be used like a palette swap.
+This modifier applies a gradient to a grayscale texture or grayscale filter modifier. The given colors are applied in order from black to white, where the first given color applies to darker colors and the other colors apply to lighter colors. This can be used like a palette swap.
 
 ```lua
 local gradient_two_filter = filters.newFilter()
@@ -403,6 +403,24 @@ local filter = filters.newFilter()
 
 <img width="419" height="419" alt="image" src="https://github.com/user-attachments/assets/633b4a7b-ba4a-4c75-ab5b-75d528b817b0" />
 
+## Mono
+
+
+**Returns:**
+
+| Type      | Description               |
+| --------- | ------------------------- |
+| FOXFilter | Returns self for chaining |
+
+This modifier makes the texture black and white.
+
+```lua
+local filter = filters.newFilter()
+	:mono()
+```
+
+<img width="417" height="418" alt="image" src="https://github.com/user-attachments/assets/e53700dd-b771-4905-b3d0-474b46cb9aa0" />
+
 ## Sepia
 
 **Parameters:**
@@ -588,31 +606,6 @@ local filter = filters.newFilter()
 	:contrast(10)
 	:gradient(vectors.hexToRGB("#0f380f"), vectors.hexToRGB("#9bbc0f"))
 	:contrast(0.65)
-
--- Apply filter to all textures
-
-for _, tex in pairs(textures:getTextures()) do
-	tex:applyFilter(0, 0, tex:getDimensions().x, tex:getDimensions().y, filter):update()
-end
-```
-
-## Black and White
-
-<img width="418" height="419" alt="image" src="https://github.com/user-attachments/assets/a713ea53-c4cb-471b-ac58-889d7702c9b1" />
-
-```lua
--- Require the script
-
-local filters = require("Filters")
-
--- Create black and white filter and apply modifiers
-
-local filter = filters.newFilter()
-	:grayscale()
-	:contrast(20)
-	:contrast(20)
-	:contrast(20)
-	:contrast(20)
 
 -- Apply filter to all textures
 
