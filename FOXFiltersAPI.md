@@ -435,7 +435,6 @@ local filter = filters.newFilter()
 
 ## Mono
 
-
 **Returns:**
 
 | Type      | Description               |
@@ -475,6 +474,34 @@ local filter = filters.newFilter()
 ```
 
 <img width="421" height="420" alt="image" src="https://github.com/user-attachments/assets/cfe1a5b4-8322-417b-a6c4-a6a09bfc6c5c" />
+
+## Limit
+
+**Parameters:**
+
+$\color{#FF0000}{*}$ required
+
+| Name                       | Type   | Description                                         |
+| -------------------------- | ------ | --------------------------------------------------- |
+| count $\color{#FF0000}{*}$ | number | Number of colors of each channel to limit colors to |
+
+**Returns:**
+
+| Type      | Description               |
+| --------- | ------------------------- |
+| FOXFilter | Returns self for chaining |
+
+This modifier limits the number of colors used in the texture.
+
+> [!CAUTION]
+> This modifier will use a lot of instructions. High permissions is likely required.
+
+```lua
+local filter = filters.newFilter()
+	:limit(2)
+```
+
+<img width="420" height="418" alt="image" src="https://github.com/user-attachments/assets/fed2b340-ec76-4740-a3e4-61544d6db260" />
 
 ## Protanopia
 
