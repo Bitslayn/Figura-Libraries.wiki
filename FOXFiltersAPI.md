@@ -450,31 +450,6 @@ local filter = filters.newFilter()
 
 <img width="417" height="418" alt="image" src="https://github.com/user-attachments/assets/e53700dd-b771-4905-b3d0-474b46cb9aa0" />
 
-## Sepia
-
-**Parameters:**
-
-$\color{#FF0000}{*}$ required
-
-| Name                     | Type    | Description       |
-| ------------------------ | ------- | ----------------- |
-| scl $\color{#FF0000}{*}$ | Vector3 | A positive number |
-
-**Returns:**
-
-| Type      | Description               |
-| --------- | ------------------------- |
-| FOXFilter | Returns self for chaining |
-
-This modifier applies a reddish brown tint to the texture. A scale of 0 doesn't apply this modifier at all. Higher scales increase this modifier's intensity.
-
-```lua
-local filter = filters.newFilter()
-	:sepia(1)
-```
-
-<img width="421" height="420" alt="image" src="https://github.com/user-attachments/assets/cfe1a5b4-8322-417b-a6c4-a6a09bfc6c5c" />
-
 ## Limit
 
 **Parameters:**
@@ -502,6 +477,31 @@ local filter = filters.newFilter()
 ```
 
 <img width="420" height="418" alt="image" src="https://github.com/user-attachments/assets/fed2b340-ec76-4740-a3e4-61544d6db260" />
+
+## Sepia
+
+**Parameters:**
+
+$\color{#FF0000}{*}$ required
+
+| Name                     | Type    | Description       |
+| ------------------------ | ------- | ----------------- |
+| scl $\color{#FF0000}{*}$ | Vector3 | A positive number |
+
+**Returns:**
+
+| Type      | Description               |
+| --------- | ------------------------- |
+| FOXFilter | Returns self for chaining |
+
+This modifier applies a reddish brown tint to the texture. A scale of 0 doesn't apply this modifier at all. Higher scales increase this modifier's intensity.
+
+```lua
+local filter = filters.newFilter()
+	:sepia(1)
+```
+
+<img width="421" height="420" alt="image" src="https://github.com/user-attachments/assets/cfe1a5b4-8322-417b-a6c4-a6a09bfc6c5c" />
 
 ## Protanopia
 
