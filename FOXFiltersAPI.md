@@ -751,3 +751,25 @@ for _, tex in pairs(textures:getTextures()) do
 	tex:applyFilter(0, 0, tex:getDimensions().x, tex:getDimensions().y, filter):update()
 end
 ```
+
+## Jolly
+
+<img width="419" height="419" alt="image" src="https://github.com/user-attachments/assets/8e258f5b-5e6f-490a-b62c-bc8db4f3061b" />
+
+```lua
+-- Require the script
+
+local filters = require("Filters")
+
+-- Create jolly filter and apply modifiers
+
+local filter = filters.newFilter()
+	:mono()
+	:gradient(vectors.hexToRGB("red"), vectors.hexToRGB("green"))
+
+-- Apply filter to all textures
+
+for _, tex in pairs(textures:getTextures()) do
+	tex:applyFilter(0, 0, tex:getDimensions().x, tex:getDimensions().y, filter):update()
+end
+```
