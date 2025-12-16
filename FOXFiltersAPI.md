@@ -503,7 +503,7 @@ local gradient_four_filter = filters.newFilter()
 <img width="418" height="421" alt="image" src="https://github.com/user-attachments/assets/175a67bf-9caa-4b61-8e71-9b25e2edb3b7" />
 <img width="422" height="421" alt="image" src="https://github.com/user-attachments/assets/071fab06-3f01-4bbe-9312-f0cf84d98b36" />
 
-## Matrix - `:applyMatrix(mat, mul?)`
+## Matrix
 
 **Parameters:**
 
@@ -532,7 +532,7 @@ local filter = filters.newFilter()
 	))
 ```
 
-## Function - `:applyFunction(func)`
+## Function
 
 **Parameters:**
 
