@@ -14,7 +14,7 @@ Download: https://github.com/Bitslayn/FOX-s-Figura-APIs/blob/main/Utilities/Filt
 
 This section will run you through the process of creating a filter, applying modifiers, and applying filters to textures. Please install VSCode and GSDocs to have in-line annotations and an easier time using this API.
 
-<img width="771" height="240" alt="image" src="https://github.com/user-attachments/assets/4ea4368e-8282-4746-bd38-b7516717966a" />
+<img width="841" height="374" alt="image" src="https://github.com/user-attachments/assets/955044cc-0efd-4fed-9a49-d23e94ff0210" />
 
 ## Creating a filter
 
@@ -671,6 +671,37 @@ for _, tex in pairs(textures:getTextures()) do
 end
 ```
 
+## Gameboy (Accurate)
+
+<img width="419" height="420" alt="image" src="https://github.com/user-attachments/assets/544fb072-22c9-446f-a032-84c782b0a51d" />
+
+> [!CAUTION]
+> This filter will use a lot of instructions. High permissions is likely required.
+
+```lua
+-- Require the script
+
+local filters = require("Filters")
+
+-- Create gameboy filter and apply modifiers
+
+local filter = filters.newFilter()
+	:grayscale()
+	:limit(4)
+	:gradient(
+		vectors.hexToRGB("#294139"),
+		vectors.hexToRGB("#39594a"),
+		vectors.hexToRGB("#5a7942"),
+		vectors.hexToRGB("#7b8210")
+	)
+
+-- Apply filter to all textures
+
+for _, tex in pairs(textures:getTextures()) do
+	tex:applyFilter(0, 0, tex:getDimensions().x, tex:getDimensions().y, filter):update()
+end
+```
+
 ## Avatar color
 
 <img width="421" height="421" alt="image" src="https://github.com/user-attachments/assets/6b73ad90-73bb-46bc-a6bc-3ad0fe7c846a" />
@@ -697,6 +728,9 @@ end
 ## Rainbow
 
 <img width="418" height="420" alt="image" src="https://github.com/user-attachments/assets/1a47e89b-d93f-4e94-974c-6630dc22b236" />
+
+> [!CAUTION]
+> This filter will use a lot of instructions. High permissions is likely required.
 
 ```lua
 -- Require the script
