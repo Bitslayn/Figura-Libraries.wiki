@@ -63,10 +63,42 @@ tex:applyFilter(0, 0, tex:getDimensions().x, tex:getDimensions().y, myFilter):up
 
 ## Applying filters in a loop
 
-Sometimes, you'll want to be able to have a filter be applied based on an action happening in-game.
+Sometimes, you'll want to be able to have a filter be applied based on an action happening in-game. For this, you'll want to set a filter for your texture every tick.
 
 > [!WARNING]
 > Multiple filters can be applied to a single texture in sequence. This is not ideal behavior for looping, and as such, `:restore()` is called before applying the filter.
+
+> [!CAUTION]
+> Avoid localizing a filter and applying modifiers to that filter in a loop unless you know what you are doing.
+>
+> <details>
+> <summary><strong>DO</strong> (click to expand)</summary>
+>
+> ```lua
+> function events.tick()
+> 	local vel = player:getVelocity():length()
+> 	local filter = filters.newFilter() -- Create new filter every tick
+> 		:saturation(vel)
+> 	tex:applyFilter(0, 0, tex:getDimensions().x, tex:getDimensions().y, filter)
+> end
+> ```
+>
+> </details>
+>
+> <details>
+> <summary><strong>DO NOT</strong></summary>
+>
+> ```lua
+> local filter = filters.newFilter() -- Localize filter
+>
+> function events.tick()
+> 	local vel = player:getVelocity():length()
+> 	filter:saturation(vel) -- Apply new modifier
+> 	tex:applyFilter(0, 0, tex:getDimensions().x, tex:getDimensions().y, filter)
+> end
+> ```
+>
+> </details>
 
 This example applies a dynamic gray filter to the player based on their position relative to the center. A min and max range for these can also be configured to change where lerping between fully desaturated and normal saturation begins and ends.
 
