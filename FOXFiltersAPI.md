@@ -10,7 +10,7 @@ Download: https://github.com/Bitslayn/FOX-s-Figura-APIs/blob/main/Utilities/Filt
 
 <!-- [@GN68](https://github.com/GN68) - Wrote gamma modifier -->
 
-[@Captain8771](https://github.com/Captain8771) - Wrote hue rotation modifier and some filter examples
+[Captain8771](https://github.com/Captain8771) - Wrote hue rotation modifier and some filter examples
 
 # Getting started
 
@@ -114,9 +114,9 @@ There are several color modifiers which can be applied. This is an unfiltered av
 
 $\color{#FF0000}{*}$ required
 
-| Name                       | Type    | Description         |
-| -------------------------- | ------- | ------------------- |
-| color $\color{#FF0000}{*}$ | Vector3 | An RGB color vector |
+| Name                     | Type    | Description         |
+| ------------------------ | ------- | ------------------- |
+| col $\color{#FF0000}{*}$ | Vector3 | An RGB color vector |
 
 **Returns:**
 
@@ -142,9 +142,9 @@ local filter = filters.newFilter()
 
 $\color{#FF0000}{*}$ required
 
-| Name                       | Type   | Description       |
-| -------------------------- | ------ | ----------------- |
-| value $\color{#FF0000}{*}$ | number | A positive number |
+| Name                     | Type   | Description       |
+| ------------------------ | ------ | ----------------- |
+| val $\color{#FF0000}{*}$ | number | A positive number |
 
 **Returns:**
 
@@ -168,9 +168,9 @@ local filter = filters.newFilter()
 
 $\color{#FF0000}{*}$ required
 
-| Name                       | Type   | Description       |
-| -------------------------- | ------ | ----------------- |
-| value $\color{#FF0000}{*}$ | number | A positive number |
+| Name                     | Type   | Description       |
+| ------------------------ | ------ | ----------------- |
+| val $\color{#FF0000}{*}$ | number | A positive number |
 
 **Returns:**
 
@@ -194,9 +194,9 @@ local filter = filters.newFilter()
 
 $\color{#FF0000}{*}$ required
 
-| Name                       | Type   | Description       |
-| -------------------------- | ------ | ----------------- |
-| value $\color{#FF0000}{*}$ | number | A positive number |
+| Name                     | Type   | Description       |
+| ------------------------ | ------ | ----------------- |
+| val $\color{#FF0000}{*}$ | number | A positive number |
 
 **Returns:**
 
@@ -220,9 +220,9 @@ local filter = filters.newFilter()
 
 $\color{#FF0000}{*}$ required
 
-| Name                       | Type   | Description |
-| -------------------------- | ------ | ----------- |
-| value $\color{#FF0000}{*}$ | number | Any number  |
+| Name                     | Type   | Description |
+| ------------------------ | ------ | ----------- |
+| val $\color{#FF0000}{*}$ | number | Any number  |
 
 **Returns:**
 
@@ -246,9 +246,9 @@ local filter = filters.newFilter()
 
 $\color{#FF0000}{*}$ required
 
-| Name                       | Type   | Description              |
-| -------------------------- | ------ | ------------------------ |
-| value $\color{#FF0000}{*}$ | number | A number between 0 and 1 |
+| Name                     | Type   | Description              |
+| ------------------------ | ------ | ------------------------ |
+| val $\color{#FF0000}{*}$ | number | A number between 0 and 1 |
 
 **Returns:**
 
@@ -271,9 +271,9 @@ local filter = filters.newFilter()
 
 $\color{#FF0000}{*}$ required
 
-| Name                         | Type   | Description      |
-| ---------------------------- | ------ | ---------------- |
-| degrees $\color{#FF0000}{*}$ | number | A rotation value |
+| Name                     | Type   | Description      |
+| ------------------------ | ------ | ---------------- |
+| deg $\color{#FF0000}{*}$ | number | A rotation value |
 
 **Returns:**
 
@@ -292,6 +292,35 @@ local filter = filters.newFilter()
 
 <img width="420" height="421" alt="image" src="https://github.com/user-attachments/assets/d986fa70-11e8-4eea-aac2-bff7d60bc6d5" />
 <img width="420" height="421" alt="image" src="https://github.com/user-attachments/assets/aa6ed9dc-edf2-4280-a9ad-06985aa3c96b" />
+
+## Gamma
+
+**Parameters:**
+
+$\color{#FF0000}{*}$ required
+
+| Name                     | Type   | Description |
+| ------------------------ | ------ | ----------- |
+| val $\color{#FF0000}{*}$ | number | Any number  |
+
+**Returns:**
+
+| Type      | Description               |
+| --------- | ------------------------- |
+| FOXFilter | Returns self for chaining |
+
+This modifier adjusts the gamma the texture. A positive value will increase the gamma making the texture brighter. A negative value will do the opposite. A value of 1 makes no change.
+
+> [!CAUTION]
+> This modifier will use a lot of instructions. High permissions is likely required.
+
+```lua
+local filter = filters.newFilter()
+	:gamma(1.5)
+```
+
+<img width="419" height="420" alt="image" src="https://github.com/user-attachments/assets/5c5ff341-3ff1-4daa-8252-ec5cc18cb794" />
+<img width="418" height="418" alt="image" src="https://github.com/user-attachments/assets/c8d5bb63-b1de-453a-9a7d-0dbe65a64364" />
 
 ## Invert
 
@@ -333,9 +362,9 @@ local filter = filters.newFilter()
 
 $\color{#FF0000}{*}$ required
 
-| Name                       | Type    | Description       |
-| -------------------------- | ------- | ----------------- |
-| scale $\color{#FF0000}{*}$ | Vector3 | A positive number |
+| Name                     | Type    | Description       |
+| ------------------------ | ------- | ----------------- |
+| scl $\color{#FF0000}{*}$ | Vector3 | A positive number |
 
 **Returns:**
 
@@ -358,9 +387,9 @@ local filter = filters.newFilter()
 
 $\color{#FF0000}{*}$ required
 
-| Name                       | Type    | Description       |
-| -------------------------- | ------- | ----------------- |
-| scale $\color{#FF0000}{*}$ | Vector3 | A positive number |
+| Name                     | Type    | Description       |
+| ------------------------ | ------- | ----------------- |
+| scl $\color{#FF0000}{*}$ | Vector3 | A positive number |
 
 **Returns:**
 
@@ -383,9 +412,9 @@ local filter = filters.newFilter()
 
 $\color{#FF0000}{*}$ required
 
-| Name                       | Type    | Description       |
-| -------------------------- | ------- | ----------------- |
-| scale $\color{#FF0000}{*}$ | Vector3 | A positive number |
+| Name                     | Type    | Description       |
+| ------------------------ | ------- | ----------------- |
+| scl $\color{#FF0000}{*}$ | Vector3 | A positive number |
 
 **Returns:**
 
@@ -408,9 +437,9 @@ local filter = filters.newFilter()
 
 $\color{#FF0000}{*}$ required
 
-| Name                       | Type    | Description       |
-| -------------------------- | ------- | ----------------- |
-| scale $\color{#FF0000}{*}$ | Vector3 | A positive number |
+| Name                     | Type    | Description       |
+| ------------------------ | ------- | ----------------- |
+| scl $\color{#FF0000}{*}$ | Vector3 | A positive number |
 
 **Returns:**
 
@@ -433,12 +462,12 @@ local filter = filters.newFilter()
 
 $\color{#FF0000}{*}$ required
 
-| Name                    | Type    | Description                                |
-| ----------------------- | ------- | ------------------------------------------ |
-| c1 $\color{#FF0000}{*}$ | Vector3 | An RGB color applied to the darkest tones  |
-| c2 $\color{#FF0000}{*}$ | Vector3 | An RGB color applied to midtones           |
-| c3                      | Vector3 | An RGB color applied to ligter tones       |
-| c4                      | Vector3 | An RGB color applied to the lightest tones |
+| Name                      | Type    | Description                                |
+| ------------------------- | ------- | ------------------------------------------ |
+| col1 $\color{#FF0000}{*}$ | Vector3 | An RGB color applied to the darkest tones  |
+| col2 $\color{#FF0000}{*}$ | Vector3 | An RGB color applied to midtones           |
+| col3                      | Vector3 | An RGB color applied to ligter tones       |
+| col4                      | Vector3 | An RGB color applied to the lightest tones |
 
 **Returns:**
 
@@ -483,7 +512,7 @@ $\color{#FF0000}{*}$ required
 | Name                     | Type    | Description                                                                  |
 | ------------------------ | ------- | ---------------------------------------------------------------------------- |
 | mat $\color{#FF0000}{*}$ | Matrix4 | Matrix to apply                                                              |
-| merge                    | boolean | Whether this matrix can be multiplied with other matrices. `true` by default |
+| mul                      | boolean | Whether this matrix can be multiplied with other matrices. `true` by default |
 
 **Returns:**
 
