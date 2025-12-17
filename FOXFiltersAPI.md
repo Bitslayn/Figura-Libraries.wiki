@@ -63,72 +63,29 @@ tex:applyFilter(0, 0, tex:getDimensions().x, tex:getDimensions().y, myFilter):up
 
 ## Applying filters in a loop
 
-Sometimes, you'll want to be able to have a filter be applied based on an action happening in-game. For this, you'll want to set a filter for your texture every tick.
+Sometimes, you'll want to be able to have a filter be applied based on an action happening in-game. For this, you'll want to set a filter for your texture every tick. Always create a new filter to avoid mutating your filters.
 
 > [!WARNING]
 > Multiple filters can be applied to a single texture in sequence. This is not ideal behavior for looping, and as such, `:restore()` is called before applying the filter.
 
-> [!CAUTION]
-> Avoid localizing a filter and applying modifiers to that filter in a loop unless you know what you are doing.
->
-> <details>
-> <summary><strong>DO</strong> (click to expand)</summary>
->
-> ```lua
-> function events.tick()
-> 	local vel = player:getVelocity():length()
-> 	local filter = filters.newFilter() -- Create new filter every tick
-> 		:saturation(vel)
-> 	tex:applyFilter(0, 0, tex:getDimensions().x, tex:getDimensions().y, filter)
-> end
-> ```
->
-> </details>
->
-> <details>
-> <summary><strong>DO NOT</strong></summary>
->
-> ```lua
-> local filter = filters.newFilter() -- Localize filter
->
-> function events.tick()
-> 	local vel = player:getVelocity():length()
-> 	filter:saturation(vel) -- Apply new modifier
-> 	tex:applyFilter(0, 0, tex:getDimensions().x, tex:getDimensions().y, filter)
-> end
-> ```
->
-> </details>
-
-This example applies a dynamic gray filter to the player based on their position relative to the center. A min and max range for these can also be configured to change where lerping between fully desaturated and normal saturation begins and ends.
+This example applies hue rotation based on world time.
 
 ```lua
--- Configure variables
+-- Store the texture to apply a filter to
 
-local center = vec(0, 0, 0)
-local min_range = 10
-local max_range = 20
+local tex = textures.example
 
 function events.tick()
-	-- Scale is calculated based on the player's distance to the center
-
-	local scale = math.map((player:getPos().x_z - center):length(), 10, 20, 0, 1)
-	scale = math.clamp(scale, 0, 1)
-
-	-- Filter which changes based on scale
+	-- Create a new filter every tick
 
 	local filter = filters.newFilter()
-		:saturation(scale)
+		:hue(world.getTime())
 
-	-- Apply this filter to all textures
+	-- Apply the new filter every tick
 
-	for _, tex in pairs(textures:getTextures()) do
-		tex:restore():applyFilter(0, 0, tex:getDimensions().x, tex:getDimensions().y, filter):update()
-	end
+	tex:restore():applyFilter(0, 0, tex:getDimensions().x, tex:getDimensions().y, filter):update()
 end
 ```
-
-https://github.com/user-attachments/assets/f6c7ecde-be0d-4437-90f4-3ba90df626b0
 
 ## Using masks
 
