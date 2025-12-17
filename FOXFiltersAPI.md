@@ -68,6 +68,9 @@ Sometimes, you'll want to be able to have a filter be applied based on an action
 > [!WARNING]
 > Multiple filters can be applied to a single texture in sequence. This is not ideal behavior for looping, and as such, `:restore()` is called before applying the filter.
 
+> [!TIP]
+> Masks aren't applied and don't waste instructions if their filter doesn't do anything.
+
 This example applies hue rotation based on world time.
 
 ```lua
