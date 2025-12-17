@@ -139,9 +139,10 @@ Masks, which were added in 1.1, allow you to apply a filter to only part of your
 
 Applying filters using masks uses 2 normal filters. For this example, a mono filter and a gameboy filter will be used.
 
-### Main filter
+<img width="32.5%" alt="image" src="https://github.com/user-attachments/assets/544fb072-22c9-446f-a032-84c782b0a51d" />
+<img width="32.5%" alt="image" src="https://github.com/user-attachments/assets/e53700dd-b771-4905-b3d0-474b46cb9aa0" />
+<img width="32.5%" alt="image" src="https://github.com/user-attachments/assets/7001e00c-d024-4117-be19-3ce150b87ab9" />
 
-<img width="419" height="420" alt="image" src="https://github.com/user-attachments/assets/544fb072-22c9-446f-a032-84c782b0a51d" />
 
 ```lua
 -- The filter to apply
@@ -155,24 +156,12 @@ local filter = filters.newFilter()
 		vectors.hexToRGB("#5a7942"),
 		vectors.hexToRGB("#7b8210")
 	)
-```
 
-### Mask
-
-<img width="417" height="418" alt="image" src="https://github.com/user-attachments/assets/e53700dd-b771-4905-b3d0-474b46cb9aa0" />
-
-```lua
 -- The mask to use
 
 local mask = filters.newFilter()
 	:mono()
-```
 
-### Combined
-
-<img width="417" height="420" alt="image" src="https://github.com/user-attachments/assets/7001e00c-d024-4117-be19-3ce150b87ab9" />
-
-```lua
 -- Localize texture
 
 local tex = textures.example
