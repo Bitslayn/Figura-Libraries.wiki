@@ -130,6 +130,58 @@ end
 
 https://github.com/user-attachments/assets/f6c7ecde-be0d-4437-90f4-3ba90df626b0
 
+## Applying masks (Advanced)
+
+Masks, which were added in 1.1, allow you to apply a filter to only part of your texture. A mask is just a second filter which controls the intensity the main filter is applied per pixel.
+
+> [!CAUTION]
+> This feature will use a lot of instructions. High permissions is likely required.
+
+Applying filters using masks uses 2 normal filters. For this example, a mono filter and a gameboy filter will be used.
+
+### Main filter
+
+<img width="419" height="420" alt="image" src="https://github.com/user-attachments/assets/544fb072-22c9-446f-a032-84c782b0a51d" />
+
+```lua
+-- The filter to apply
+
+local filter = filters.newFilter()
+	:grayscale()
+	:limit(4)
+	:gradient(
+		vectors.hexToRGB("#294139"),
+		vectors.hexToRGB("#39594a"),
+		vectors.hexToRGB("#5a7942"),
+		vectors.hexToRGB("#7b8210")
+	)
+```
+
+### Mask
+
+<img width="417" height="418" alt="image" src="https://github.com/user-attachments/assets/e53700dd-b771-4905-b3d0-474b46cb9aa0" />
+
+```lua
+-- The mask to use
+
+local mask = filters.newFilter()
+	:mono()
+```
+
+### Combined
+
+<img width="417" height="420" alt="image" src="https://github.com/user-attachments/assets/7001e00c-d024-4117-be19-3ce150b87ab9" />
+
+```lua
+-- Localize texture
+
+local tex = textures.example
+
+-- Apply filter, using second filter as mask
+
+tex:applyFilter(0, 0, tex:getDimensions().x, tex:getDimensions().y, filter, mask):update()
+```
+
 ---
 
 # Modifiers
