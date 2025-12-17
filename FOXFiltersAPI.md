@@ -130,14 +130,14 @@ end
 
 https://github.com/user-attachments/assets/f6c7ecde-be0d-4437-90f4-3ba90df626b0
 
-## Applying masks (Advanced)
+## Using masks
 
-Masks, which were added in 1.1, allow you to apply a filter to only part of your texture. A mask is just a second filter which controls the intensity the main filter is applied per pixel.
+Masks, which were added in 1.1, allow you to apply a filter to only part of your texture. A mask is just a second filter which controls the intensity the main filter is applied per pixel. This means that light pixels will apply the mask more intently than darker ones.
 
 > [!CAUTION]
 > This feature will use a lot of instructions. High permissions is likely required.
 
-Applying filters using masks uses 2 normal filters. For this example, a mono filter and a gameboy filter will be used.
+Applying filters using masks uses 2 normal filters. For this example, a mono filter and a gameboy filter will be used. The third image is how the filter will be applied after going through the mask.
 
 <img width="32.5%" alt="image" src="https://github.com/user-attachments/assets/544fb072-22c9-446f-a032-84c782b0a51d" />
 <img width="32.5%" alt="image" src="https://github.com/user-attachments/assets/e53700dd-b771-4905-b3d0-474b46cb9aa0" />
