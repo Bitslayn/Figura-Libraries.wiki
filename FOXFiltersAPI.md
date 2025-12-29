@@ -259,12 +259,12 @@ local filter = filters.newFilter()
 
 $\color{#FF0000}{*}$ required
 
-| Name                      | Type    | Description                                |
-| ------------------------- | ------- | ------------------------------------------ |
-| col1 $\color{#FF0000}{*}$ | Vector3 | An RGB color applied to the darkest tones  |
-| col2 $\color{#FF0000}{*}$ | Vector3 | An RGB color applied to midtones           |
-| col3                      | Vector3 | An RGB color applied to ligter tones       |
-| col4                      | Vector3 | An RGB color applied to the lightest tones |
+| Name                       | Type    | Description                                |
+| -------------------------- | ------- | ------------------------------------------ |
+| col_a $\color{#FF0000}{*}$ | Vector3 | An RGB color applied to the darkest tones  |
+| col_b $\color{#FF0000}{*}$ | Vector3 | An RGB color applied to midtones           |
+| col_c                      | Vector3 | An RGB color applied to ligter tones       |
+| col_d                      | Vector3 | An RGB color applied to the lightest tones |
 
 **Returns:**
 
