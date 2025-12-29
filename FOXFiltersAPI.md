@@ -16,12 +16,6 @@ This section will run you through the process of creating a filter, applying mod
 
 <img width="841" height="374" alt="image" src="https://github.com/user-attachments/assets/955044cc-0efd-4fed-9a49-d23e94ff0210" />
 
-## Downloading
-
-Click the download link above, then click the download raw file button. Drag the downloaded file to your avatar's directory.
-
-<img width="336" height="216" alt="image" src="https://github.com/user-attachments/assets/c09dbaff-b71e-434e-b35f-0bbc84e4e526" />
-
 ## Creating a filter
 
 Creating filters is simple. All you have to do is require the script then call `.newFilter()`. This creates an empty filter which you can then apply modifiers to.
@@ -108,7 +102,6 @@ Applying filters using masks uses 2 normal filters. For this example, a mono fil
 <img width="32.5%" alt="image" src="https://github.com/user-attachments/assets/544fb072-22c9-446f-a032-84c782b0a51d" />
 <img width="32.5%" alt="image" src="https://github.com/user-attachments/assets/e53700dd-b771-4905-b3d0-474b46cb9aa0" />
 <img width="32.5%" alt="image" src="https://github.com/user-attachments/assets/7001e00c-d024-4117-be19-3ce150b87ab9" />
-
 
 ```lua
 -- The filter to apply
@@ -604,6 +597,8 @@ $\color{#FF0000}{*}$ required
 
 This modifier applies the given matrix to the texture. Matrices in the filter can be multiplied together or merged to save on performance.
 
+All matrix modifiers can be shared in avatar store.
+
 ```lua
 local filter = filters.newFilter()
 	:applyMatrix(matrices.mat4(
@@ -620,9 +615,9 @@ local filter = filters.newFilter()
 
 $\color{#FF0000}{*}$ required
 
-| Name                      | Type     | Description       |
-| ------------------------- | -------- | ----------------- |
-| func $\color{#FF0000}{*}$ | function | Function to apply |
+| Name                     | Type     | Description       |
+| ------------------------ | -------- | ----------------- |
+| fun $\color{#FF0000}{*}$ | function | Function to apply |
 
 **Returns:**
 
@@ -631,6 +626,8 @@ $\color{#FF0000}{*}$ required
 | FOXFilter | Returns self for chaining |
 
 This modifier applies the given function to the texture. This function is called in a loop, recieving callback parameters which are this pixel's color, x position, and y position. The return of this function should be the color this pixel should be changed to. If the return of this function is nil or not given, this pixel will not be changed.
+
+User-defined function modifiers cannot be shared in avatar store.
 
 > [!CAUTION]
 > This modifier will use a lot of instructions. High permissions is likely required.
@@ -646,6 +643,38 @@ local filter = filters.newFilter()
 
 		return vec(r, g, b, a)
 	end)
+```
+
+## Kernel
+
+**Parameters:**
+
+$\color{#FF0000}{*}$ required
+
+| Name                     | Type                | Description     |
+| ------------------------ | ------------------- | --------------- |
+| ker $\color{#FF0000}{*}$ | Matrix3\|number[][] | Kernel to apply |
+
+**Returns:**
+
+| Type      | Description               |
+| --------- | ------------------------- |
+| FOXFilter | Returns self for chaining |
+
+This modifier applies the given kernel to the texture. Kernels apply 2D convolution to surrounding pixels. Kernels can be any odd number width and height, but the more indices used, the more computationally expensive it is to apply.
+
+Kernel modifiers with more than 9 indeces cannot be shared in avatar store.
+
+> [!CAUTION]
+> This modifier will use a lot of instructions. High permissions is likely required.
+
+```lua
+local filter = filters.newFilter()
+	:applyKernel({
+		{ 0, 0, 0 },
+		{ 0, 1, 0 },
+		{ 0, 0, 0 },
+	})
 ```
 
 ---
@@ -763,7 +792,7 @@ end
 
 <img width="419" height="419" alt="image" src="https://github.com/user-attachments/assets/8e258f5b-5e6f-490a-b62c-bc8db4f3061b" />
 
-```lua
+````lua
 -- Require the script
 
 local filters = require("Filters")
@@ -809,7 +838,7 @@ local filters = require("Filters")
 -- Create a filter
 
 local myFilter = filters.newFilter()
-```
+````
 
 ## Applying modifiers
 
@@ -883,7 +912,6 @@ Applying filters using masks uses 2 normal filters. For this example, a mono fil
 <img width="32.5%" alt="image" src="https://github.com/user-attachments/assets/544fb072-22c9-446f-a032-84c782b0a51d" />
 <img width="32.5%" alt="image" src="https://github.com/user-attachments/assets/e53700dd-b771-4905-b3d0-474b46cb9aa0" />
 <img width="32.5%" alt="image" src="https://github.com/user-attachments/assets/7001e00c-d024-4117-be19-3ce150b87ab9" />
-
 
 ```lua
 -- The filter to apply
