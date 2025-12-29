@@ -130,6 +130,65 @@ local tex = textures.example
 tex:applyFilter(0, 0, tex:getDimensions().x, tex:getDimensions().y, filter, mask):update()
 ```
 
+## Copying filters
+
+Filter modifiers cannot be removed, so it's important to be able to copy more complex filters for reuse and to avoid mutation.
+
+To safely copy a filter from another player, use `filters.copy(flt)` instead of `<FOXFilter>:copy()`. More information on how to share filters can be viewed below.
+
+Additionally, filters can be compared to see if they have the same modifiers.
+
+```lua
+-- Create a filter
+
+local filter = filters.newFilter()
+	:grayscale()
+
+-- Copy the filter to apply additional modifiers avoiding mutation
+
+local filter_copy = filter:copy()
+	:tint(vec(1, 0, 0))
+```
+
+## Sharing filters
+
+> [!CAUTION]
+> Filters coming from other avatars can be dangerous. NEVER interact with a filter from a user who you do not trust without first copying it.
+
+> [!NOTE]
+> For security reasons, some user-defined filter modifiers will result in an empty filter after sharing from one avatar to another. All stock modifiers will be shared normally. For more information, view the descriptions of `apply` modifiers.
+
+Filters can be shared to other avatars, allowing them to apply filters you've created. This is done through [avatar store](https://figura-wiki.pages.dev/globals/Avatar#store).
+
+Avatar A creates a filter named `grayscale` and shares it:
+
+```lua
+-- The filter to share
+
+local filter = filters.newFilter()
+	:grayscale()
+
+avatar:store("grayscale", filter)
+```
+
+Avatar B reads the filter `grayscale` created by Avatar A, copying and applying it:
+
+```lua
+-- Localize copy of shared filter
+
+local filter = filters.copy(
+	world:getPlayers()["Avatar A"]:getVariable("grayscale")
+)
+
+-- Localize texture
+
+local tex = textures.example
+
+-- Apply filter
+
+tex:applyFilter(0, 0, tex:getDimensions().x, tex:getDimensions().y, filter):update()
+```
+
 ---
 
 # Modifiers
@@ -809,3 +868,4 @@ for _, tex in pairs(textures:getTextures()) do
 	tex:applyFilter(0, 0, tex:getDimensions().x, tex:getDimensions().y, filter):update()
 end
 ```
+````
