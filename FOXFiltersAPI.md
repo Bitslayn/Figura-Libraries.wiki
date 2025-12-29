@@ -663,7 +663,7 @@ $\color{#FF0000}{*}$ required
 
 This modifier applies the given kernel to the texture. Kernels apply 2D convolution to surrounding pixels. Kernels can be any odd number width and height, but the more indices used, the more computationally expensive it is to apply.
 
-Kernel modifiers with more than 9 indeces cannot be shared in avatar store.
+Kernel modifiers with more than 9 indices cannot be shared in avatar store.
 
 > [!CAUTION]
 > This modifier will use a lot of instructions. High permissions is likely required.
