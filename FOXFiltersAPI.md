@@ -952,3 +952,35 @@ for _, tex in pairs(textures:getTextures()) do
 	tex:applyFilter(0, 0, tex:getDimensions().x, tex:getDimensions().y, filter):update()
 end
 ```
+
+## Inventory slot
+
+<img width="419" height="418" alt="image" src="https://github.com/user-attachments/assets/b77d8b19-23a9-44ef-a289-f5f8c9aa8d3d" />
+<img height="418" alt="image" src="https://github.com/user-attachments/assets/6a41ec4e-8a4d-4502-bb4f-67ecd30d3632" />
+
+```lua
+-- Require the script
+
+local filters = require("Filters")
+
+-- Create inventory slot filter and apply modifiers
+
+local filter = filters.newFilter()
+	:contrast(0)
+	:applyKernel({ -- Emboss
+		{ 2, 0, 0 },
+		{ 0, 0, 0 },
+		{ 0, 0, -1 },
+	})
+	:gradient( -- Inventory colors
+		vectors.hexToRGB("#373737"),
+		vectors.hexToRGB("#8b8b8b"),
+		vectors.hexToRGB("#ffffff")
+	)
+
+-- Apply filter to all textures
+
+for _, tex in pairs(textures:getTextures()) do
+	tex:applyFilter(0, 0, tex:getDimensions().x, tex:getDimensions().y, filter):update()
+end
+```
