@@ -95,7 +95,7 @@ end
 Masks allow you to apply a filter to only part of your texture. A mask is just a second filter which controls the intensity the main filter is applied per pixel. This means that light pixels will apply the mask more intently than darker ones.
 
 > [!CAUTION]
-> This feature will use a lot of instructions. High permissions is likely required.
+> This feature will use a lot of instructions on Figura <0.1.6. High permissions is likely required on these versions.
 
 Applying filters using masks uses 2 normal filters. For this example, a mono filter and a gameboy filter will be used. The third image is how the filter will be applied after going through the mask.
 
