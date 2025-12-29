@@ -92,7 +92,7 @@ end
 
 ## Using masks
 
-Masks, which were added in 1.1, allow you to apply a filter to only part of your texture. A mask is just a second filter which controls the intensity the main filter is applied per pixel. This means that light pixels will apply the mask more intently than darker ones.
+Masks allow you to apply a filter to only part of your texture. A mask is just a second filter which controls the intensity the main filter is applied per pixel. This means that light pixels will apply the mask more intently than darker ones.
 
 > [!CAUTION]
 > This feature will use a lot of instructions. High permissions is likely required.
