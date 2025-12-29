@@ -545,7 +545,7 @@ $\color{#FF0000}{*}$ required
 
 | Name                     | Type    | Description       |
 | ------------------------ | ------- | ----------------- |
-| scl $\color{#FF0000}{*}$ | Vector3 | A positive number |
+| val $\color{#FF0000}{*}$ | Vector3 | A positive number |
 
 **Returns:**
 
@@ -570,7 +570,7 @@ $\color{#FF0000}{*}$ required
 
 | Name                     | Type    | Description       |
 | ------------------------ | ------- | ----------------- |
-| scl $\color{#FF0000}{*}$ | Vector3 | A positive number |
+| val $\color{#FF0000}{*}$ | Vector3 | A positive number |
 
 **Returns:**
 
@@ -595,7 +595,7 @@ $\color{#FF0000}{*}$ required
 
 | Name                     | Type    | Description       |
 | ------------------------ | ------- | ----------------- |
-| scl $\color{#FF0000}{*}$ | Vector3 | A positive number |
+| val $\color{#FF0000}{*}$ | Vector3 | A positive number |
 
 **Returns:**
 
@@ -636,6 +636,31 @@ local filter = filters.newFilter()
 ```
 
 <img width="419" height="420" alt="image" src="https://github.com/user-attachments/assets/ab8a163f-3f5a-4dfb-8d18-810c38fce6bd" />
+
+## Edge
+
+**Parameters:**
+
+$\color{#FF0000}{*}$ required
+
+| Name                     | Type    | Description       |
+| ------------------------ | ------- | ----------------- |
+| val $\color{#FF0000}{*}$ | Vector3 | A positive number |
+
+**Returns:**
+
+| Type      | Description               |
+| --------- | ------------------------- |
+| FOXFilter | Returns self for chaining |
+
+This modifier applies an edge detection filter to the texture. A scale of 0 doesn't apply this modifier at all. Higher scales increase this modifier's intensity.
+
+```lua
+local filter = filters.newFilter()
+	:edge(1)
+```
+
+<img width="419" height="420" alt="image" src="https://github.com/user-attachments/assets/73b7dd48-b608-4a7c-acda-bed0543ebd48" />
 
 ## Matrix
 
@@ -851,7 +876,7 @@ end
 
 <img width="419" height="419" alt="image" src="https://github.com/user-attachments/assets/8e258f5b-5e6f-490a-b62c-bc8db4f3061b" />
 
-````lua
+```lua
 -- Require the script
 
 local filters = require("Filters")
@@ -868,4 +893,3 @@ for _, tex in pairs(textures:getTextures()) do
 	tex:applyFilter(0, 0, tex:getDimensions().x, tex:getDimensions().y, filter):update()
 end
 ```
-````
