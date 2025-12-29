@@ -655,12 +655,71 @@ $\color{#FF0000}{*}$ required
 
 This modifier applies an edge detection filter to the texture. A scale of 0 doesn't apply this modifier at all. Higher scales increase this modifier's intensity.
 
+> [!CAUTION]
+> This modifier will use a lot of instructions. High permissions is likely required.
+
 ```lua
 local filter = filters.newFilter()
 	:edge(1)
 ```
 
-<img width="419" height="420" alt="image" src="https://github.com/user-attachments/assets/73b7dd48-b608-4a7c-acda-bed0543ebd48" />
+<img width="420" height="420" alt="image" src="https://github.com/user-attachments/assets/3c4cff61-0356-4856-a5c5-ff6e4b8b5a46" />
+
+## Sharpen
+
+**Parameters:**
+
+$\color{#FF0000}{*}$ required
+
+| Name                     | Type    | Description       |
+| ------------------------ | ------- | ----------------- |
+| val $\color{#FF0000}{*}$ | Vector3 | A positive number |
+
+**Returns:**
+
+| Type      | Description               |
+| --------- | ------------------------- |
+| FOXFilter | Returns self for chaining |
+
+This modifier applies a sharpen filter to the texture. A scale of 0 doesn't apply this modifier at all. Higher scales increase this modifier's intensity.
+
+> [!CAUTION]
+> This modifier will use a lot of instructions. High permissions is likely required.
+
+```lua
+local filter = filters.newFilter()
+	:sharpen(1)
+```
+
+<img width="420" height="419" alt="image" src="https://github.com/user-attachments/assets/240f5289-c421-4c03-b3a5-868cc49f90f6" />
+
+## Blur
+
+**Parameters:**
+
+$\color{#FF0000}{*}$ required
+
+| Name                     | Type    | Description    |
+| ------------------------ | ------- | -------------- |
+| rad $\color{#FF0000}{*}$ | Vector3 | A radius value |
+
+**Returns:**
+
+| Type      | Description               |
+| --------- | ------------------------- |
+| FOXFilter | Returns self for chaining |
+
+This modifier applies a gaussian blur filter to the texture. A scale of 0 doesn't apply this modifier at all. Higher scales increase this modifier's intensity and computation cost.
+
+> [!CAUTION]
+> This modifier will use a lot of instructions. High permissions is likely required.
+
+```lua
+local filter = filters.newFilter()
+	:gaussian(3)
+```
+
+<img width="418" height="419" alt="image" src="https://github.com/user-attachments/assets/d14c4566-07f7-4685-acf8-ec4c29bad6fb" />
 
 ## Matrix
 
