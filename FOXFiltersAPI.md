@@ -958,6 +958,9 @@ end
 <img width="419" height="418" alt="image" src="https://github.com/user-attachments/assets/b77d8b19-23a9-44ef-a289-f5f8c9aa8d3d" />
 <img height="418" alt="image" src="https://github.com/user-attachments/assets/6a41ec4e-8a4d-4502-bb4f-67ecd30d3632" />
 
+> [!CAUTION]
+> This filter will use a lot of instructions. High permissions is likely required.
+
 ```lua
 -- Require the script
 
