@@ -100,7 +100,7 @@ local myCamera = CameraAPI.newCamera(
   nil, -- (true) doLerpV
   nil, -- (vec(0, 0, 0)) offsetPos
   nil, -- (vec(0, 0, 0)) offsetRot
-  nil, -- ("CAMERA") offsetSpace
+  nil -- ("CAMERA") offsetSpace
 )
 ```
 
