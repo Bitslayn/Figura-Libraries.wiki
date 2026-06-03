@@ -81,7 +81,7 @@ local tex = textures.example
 
 -- Apply a filter to the stored texture "tex", applying to the whole texture area asynchronously
 
-tex:applyFilter(0, 0, tex:getDimensions().x, tex:getDimensions().y, myFilter, nil, function(result)
+tex:applyFilterAsync(0, 0, tex:getDimensions().x, tex:getDimensions().y, myFilter, nil, function(result)
 	result:update()
 end)
 ```
