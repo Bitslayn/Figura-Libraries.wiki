@@ -16,7 +16,7 @@ Download: https://github.com/Bitslayn/FOX-s-Figura-APIs/blob/main/Utilities/Filt
 
 # Getting started
 
-This section will run you through the process of creating a filter, applying modifiers, and applying filters to textures. Please install VSCode and GSDocs to have in-line annotations and an easier time using this API.
+This section will run you through the process of creating a filter, applying modifiers, and applying filters to textures. Please install [VSCode](https://vscodium.com/) and [GSDocs](https://github.com/GrandpaScout/FiguraRewriteVSDocs) to have in-line annotations and an easier time using this API.
 
 <img width="841" height="374" alt="image" src="https://github.com/user-attachments/assets/955044cc-0efd-4fed-9a49-d23e94ff0210" />
 
