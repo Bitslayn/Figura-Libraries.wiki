@@ -71,6 +71,9 @@ If you have [Task](https://github.com/Manuel-3/figura-scripts/tree/main/src/task
 
 Applying a filter with the `:applyFilterAsync()` method works mostly the same as `:applyFilter()`, just with a callback function instead of an immediate return.
 
+> [!TIP]
+> Hotbar text will display showing an application progress bar. You can disable this in task.lua by setting `DISABLE_PROGRESS_BARS` to `true`
+
 ```lua
 -- Store the texture to apply a filter to
 
