@@ -2,6 +2,8 @@
 
 FOXFiltersAPI is a relatively simple API which adds texture filters to Figura. These filters can be given modifiers such as contrast, saturation, brightness, opacity, etc. in a chainable and intuitive way.
 
+It offers async functionality if you use Manuel's [Task](https://github.com/Manuel-3/figura-scripts/tree/main/src/task) script and apply filters using the applyFilterAsync method.
+
 Download: https://github.com/Bitslayn/FOX-s-Figura-APIs/blob/main/Utilities/Filters.lua
 
 ## Contributors
@@ -9,6 +11,8 @@ Download: https://github.com/Bitslayn/FOX-s-Figura-APIs/blob/main/Utilities/Filt
 [@auriafoxgirl](https://github.com/auriafoxgirl) - Wrote gradient modifier matrices
 
 [@Captain8771](https://github.com/Captain8771) - Wrote hue rotation modifier and some filter examples
+
+[@Manuel-3](https://github.com/Manuel-3) - Added applyFilterAsync method which uses [Task](https://github.com/Manuel-3/figura-scripts/tree/main/src/task)
 
 # Getting started
 
@@ -58,7 +62,25 @@ local tex = textures.example
 
 -- Apply a filter to the stored texture "tex", applying to the whole texture area
 
-tex:applyFilter(0, 0, tex:getDimensions().x, tex:getDimensions().y, myFilter):update()
+tex:applyFilter(0, 0, tex:getDimensions().x, tex:getDimensions().y, myFilter, nil):update()
+```
+
+## Applying filters to textures asynchronously
+
+If you have [Task](https://github.com/Manuel-3/figura-scripts/tree/main/src/task) installed to the same folder as FOXFilters, you can call the applyFilterAsync method or function. This allows for high instruction filters or masks on <0.1.6 to be applied asynchronously without impacting performance or instruction count.
+
+Applying a filter with the `:applyFilterAsync()` method works mostly the same as `:applyFilter()`, just with a callback function instead of an immediate return.
+
+```lua
+-- Store the texture to apply a filter to
+
+local tex = textures.example
+
+-- Apply a filter to the stored texture "tex", applying to the whole texture area asynchronously
+
+tex:applyFilter(0, 0, tex:getDimensions().x, tex:getDimensions().y, myFilter, nil, function(result)
+	result:update()
+end)
 ```
 
 ## Applying filters in a loop
@@ -67,6 +89,8 @@ Sometimes, you'll want to be able to have a filter be applied based on an action
 
 > [!WARNING]
 > Multiple filters can be applied to a single texture in sequence. This is not ideal behavior for looping, and as such, `:restore()` is called before applying the filter.
+>
+> Additionally, you cannot apply filters in a loop asynchronously using `:applyFilterAsync()`.
 
 > [!TIP]
 > Masks aren't applied and don't waste instructions if their filter doesn't apply any modifiers.
@@ -95,7 +119,7 @@ end
 Masks allow you to apply a filter to only part of your texture. A mask is just a second filter which controls the intensity the main filter is applied per pixel. This means that light pixels will apply the mask more intently than darker ones.
 
 > [!CAUTION]
-> This feature will use a lot of instructions on Figura <0.1.6. High permissions is likely required on these versions.
+> This feature will use a lot of instructions on Figura <0.1.6. High permissions or asynchronous application is likely required on these versions.
 
 Applying filters using masks uses 2 normal filters. For this example, a mono filter and a gameboy filter will be used. The third image is how the filter will be applied after going through the mask.
 
